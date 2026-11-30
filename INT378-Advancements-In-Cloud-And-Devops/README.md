@@ -190,6 +190,7 @@ Through this course, students will systematically build mastery across the follo
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **DevSecOps from Absolute Scratch (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_1_Part1_DevSecOpsFromScratch.md) |
+| 🌟 **MD** | **Securing CI/CD Pipelines (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_2_Part2_SecuringCICDPipelines.md) |
 | 📦 **ZIP** | **Unit 5 Lab Configuration & Script Archive** | [Download ZIP](./Unit-5-DevSecOps_and_CloudSecurity/U5_lab_files.zip) |
 
 </details>
