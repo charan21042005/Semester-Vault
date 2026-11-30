@@ -189,7 +189,7 @@ Through this course, students will systematically build mastery across the follo
 **📖 Unit 5 Study Materials & Notes:**
 | Type | File Name | Action |
 | :---: | :--- | :---: |
-| 🚀 *Upcoming* | *Unit 5 Markdown Notes will be populated here* | *In Progress* |
+| 🌟 **MD** | **DevSecOps from Absolute Scratch (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_1_Part1_DevSecOpsFromScratch.md) |
 
 </details>
 
