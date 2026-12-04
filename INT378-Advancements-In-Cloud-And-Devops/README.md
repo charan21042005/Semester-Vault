@@ -195,6 +195,7 @@ Through this course, students will systematically build mastery across the follo
 | 🌟 **MD** | **Container Security: Images, Runtimes & Hardening (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_4_Part4_ContainerSecurity.md) |
 | 🌟 **MD** | **Kubernetes Security: 4Cs, RBAC & Pod Standards (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_5_Part5_KubernetesSecurity.md) |
 | 🌟 **MD** | **Secrets & Key Management: KMS, Vault & OIDC (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_6_Part6_SecretsAndKeyManagement.md) |
+| 🌟 **MD** | **Emerging Trends in DevOps Security (Recommended)** | [Read Notes](./Unit-5-DevSecOps_and_CloudSecurity/U5_7_Part7_EmergingTrendsInDevOpsSecurity.md) |
 | 📦 **ZIP** | **Unit 5 Lab Configuration & Script Archive** | [Download ZIP](./Unit-5-DevSecOps_and_CloudSecurity/U5_lab_files.zip) |
 
 </details>
