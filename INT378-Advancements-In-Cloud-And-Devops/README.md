@@ -216,7 +216,7 @@ Through this course, students will systematically build mastery across the follo
 **📖 Unit 6 Study Materials & Notes:**
 | Type | File Name | Action |
 | :---: | :--- | :---: |
-| 🚀 *Upcoming* | *Unit 6 Markdown Notes will be populated here* | *In Progress* |
+| 🌟 **MD** | **Cloud-Native Architecture & 12-Factor App (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_1_Part1_CloudNativeArchitecture_12Factor.md) |
 
 </details>
 
