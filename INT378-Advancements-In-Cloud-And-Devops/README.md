@@ -217,6 +217,7 @@ Through this course, students will systematically build mastery across the follo
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **Cloud-Native Architecture & 12-Factor App (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_1_Part1_CloudNativeArchitecture_12Factor.md) |
+| 🌟 **MD** | **Serverless Architecture & AWS Lambda (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_2_Part2_ServerlessArchitecture.md) |
 
 </details>
 
