@@ -221,6 +221,7 @@ Through this course, students will systematically build mastery across the follo
 | 🌟 **MD** | **Cloud Cost Optimization Strategies & Billing Models (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_3_Part3_CostOptimization_BillingModels.md) |
 | 🌟 **MD** | **Cost Monitoring & FinOps Tooling (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_4_Part4_CostMonitoring_FinOpsTooling.md) |
 | 🌟 **MD** | **Governance & Compliance Auditing (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_5_Part5_Governance_ComplianceAuditing.md) |
+| 🌟 **MD** | **Secure Cloud Architecture & Well-Architected Framework (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_6_Part6_SecureCloudArchitecture.md) |
 
 </details>
 
