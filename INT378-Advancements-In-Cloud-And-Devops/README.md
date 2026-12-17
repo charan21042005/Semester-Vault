@@ -224,6 +224,7 @@ Through this course, students will systematically build mastery across the follo
 | 🌟 **MD** | **Secure Cloud Architecture & Well-Architected Framework (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_6_Part6_SecureCloudArchitecture.md) |
 | 🌟 **MD** | **Practical Lab Guide: Lambda, Cost Explorer & Budgets (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_7_Part7_PracticalLabGuide_Lambda_CostOptimization.md) |
 | 🌟 **MD** | **Grand Consolidation & Complete Course Map (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_8_GrandConsolidation.md) |
+| 📦 **ZIP** | **Unit 6 Lab Configuration & Script Archive** | [Download ZIP](./Unit-6-Cloud-Native_Development_and_Optimization/U6_lab_files.zip) |
 
 </details>
 
