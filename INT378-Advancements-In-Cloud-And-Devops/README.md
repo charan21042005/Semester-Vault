@@ -222,6 +222,7 @@ Through this course, students will systematically build mastery across the follo
 | 🌟 **MD** | **Cost Monitoring & FinOps Tooling (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_4_Part4_CostMonitoring_FinOpsTooling.md) |
 | 🌟 **MD** | **Governance & Compliance Auditing (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_5_Part5_Governance_ComplianceAuditing.md) |
 | 🌟 **MD** | **Secure Cloud Architecture & Well-Architected Framework (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_6_Part6_SecureCloudArchitecture.md) |
+| 🌟 **MD** | **Practical Lab Guide: Lambda, Cost Explorer & Budgets (Recommended)** | [Read Notes](./Unit-6-Cloud-Native_Development_and_Optimization/U6_7_Part7_PracticalLabGuide_Lambda_CostOptimization.md) |
 
 </details>
 
