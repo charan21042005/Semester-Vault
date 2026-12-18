@@ -1,0 +1,118 @@
+
+from pyspark.sql import SparkSession
+
+from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.regression import LinearRegression
+from pyspark.ml.evaluation import RegressionEvaluator
+
+
+
+
+
+
+
+
+
+# Create Spark session
+spark = SparkSession.builder \
+    .appName("Linear Regression") \
+    .getOrCreate()
+
+
+
+df = spark.read.csv(r"C:\Users\Tokachichu SriCharan\Desktop\Study\STUDIES\Btech studies\SEMESTER\SEM7\INT315_CLUSTER_COMPUTING\Sir_Notes\5.Unit 6\Datasets\student_pass_fail_svm.csv", header=True, inferSchema=True)
+
+
+or 
+
+# Create dataset
+data = [
+    (1.0, 3.0),
+    (2.0, 5.0),
+    (3.0, 6.0),
+    (4.0, 8.0),
+    (5.0, 9.0),
+    (6.0, 11.0),
+    (7.0, 12.0),
+    (8.0, 14.0),
+    (9.0, 15.0),
+    (10.0, 17.0)
+]
+
+columns = ["Hours", "Marks"]
+
+df = spark.createDataFrame(data, columns)
+
+df.show()
+
+df.printSchema()
+
+
+
+
+
+# Convert input column into feature vector
+assembler = VectorAssembler(
+    inputCols=["Hours"],
+    outputCol="features"
+)
+
+df1 = assembler.transform(df)
+
+# Split data into training and testing
+(trainingData, testData) = df1.randomSplit(
+    [0.7, 0.3],
+    seed=42
+)
+
+
+
+
+# Create Linear Regression model
+lr = LinearRegression(
+    featuresCol="features",
+    labelCol="Marks"
+)
+
+
+
+# Train the model
+model = lr.fit(trainingData)
+
+
+
+# Display model parameters
+print("Coefficients:", model.coefficients)
+print("Intercept:", model.intercept)
+
+
+# Generate predictions
+predictions = model.transform(testData)
+
+predictions.show()
+
+
+
+# Evaluate using RMSE
+evaluator = RegressionEvaluator(
+    labelCol="Marks",
+    predictionCol="prediction",
+    metricName="rmse"
+)
+
+rmse = evaluator.evaluate(predictions)
+
+print("RMSE:", rmse)
+
+
+
+# Evaluate using R2
+evaluator = RegressionEvaluator(
+    labelCol="Marks",
+    predictionCol="prediction",
+    metricName="r2"
+)
+
+r2 = evaluator.evaluate(predictions)
+
+print("R2:", r2)
