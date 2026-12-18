@@ -24,6 +24,11 @@ We move beyond bare virtual machines and static deployments into the **Cloud-Nat
 > [!TIP]
 > **Study Guide:** While lecture slides and PDF handbooks will be referenced, **exploring and following the upcoming .md (Markdown) notes is highly recommended and completely sufficient.** They break down theoretical concepts, architecture diagrams, hands-on configuration files, and practical viva scenarios natively readable directly on GitHub!
 
+> [!IMPORTANT]
+> ### 🧪 Hands-On Practicals & Lab Manuals Vault
+> Looking for complete step-by-step lab manuals, automation scripts, troubleshooting guides, and cleanup checklists? Explore the **[INT378 Practicals Hub](./Practicals/README.md)**!
+> * **Available Now — [P01: EC2, VPC Networking, Security Groups & Web Server](./Practicals/P01/P01_EC2_VPC_SecurityGroup_WebServer.md):** Full console + automated AWS CLI workflow (`01_create_vpc.sh`, `02_launch_ec2.sh`, `99_cleanup.sh`), Nginx reverse proxy, and Flask/Gunicorn app deployment.
+
 <br>
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0052D4,50:4364F7,100:6FB1FC&height=2" width="100%"/>
 <br>
