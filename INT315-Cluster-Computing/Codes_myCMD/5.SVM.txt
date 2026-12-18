@@ -1,0 +1,167 @@
+# Import SparkSession to create or connect to a Spark application
+from pyspark.sql import SparkSession
+
+# Import feature preprocessing tools
+from pyspark.ml.feature import (
+    StringIndexer,      # Converts categorical labels (Pass/Fail) into numeric values
+    VectorAssembler,    # Combines multiple input columns into a single feature vector
+    StandardScaler      # Standardizes features using mean and standard deviation
+)
+
+# Import Linear Support Vector Machine classifier
+from pyspark.ml.classification import LinearSVC
+
+# Import evaluator to calculate classification performance
+from pyspark.ml.evaluation import MulticlassClassificationEvaluator
+
+
+# STEP 1: Create Spark Session
+spark = SparkSession.builder.getOrCreate()
+
+
+# STEP 2: Load Student Pass/Fail dataset
+df = spark.read.csv(
+    'C:/Users/Priyanka/Downloads/student_pass_fail_svm.csv',
+    header=True,       # First row contains column names
+    inferSchema=True   # Automatically detects column data types
+)
+
+# Display dataset
+df.show()
+
+
+# STEP 3: Convert target column (Pass/Fail) into numeric labels
+indexer = StringIndexer(
+    inputCol="Result",   # Original categorical target column
+    outputCol="label"    # New numeric target column
+)
+
+# Learn mapping of Pass and Fail to numeric labels
+indexer_model = indexer.fit(df)
+
+# Apply numeric label conversion
+df = indexer_model.transform(df)
+
+# Display original and numeric labels
+df.select("Result", "label").show(10)
+
+# In this dataset:
+# Pass = 0.0
+# Fail = 1.0
+
+
+# STEP 4: Combine input features into a single vector
+assembler = VectorAssembler(
+    inputCols=[
+        "Hours_Studied",      # Number of study hours
+        "Attendance",         # Attendance percentage
+        "Assignment_Score"    # Assignment marks
+    ],
+    outputCol="raw_features"  # Combined feature vector
+)
+
+# Example: [5, 75, 68]
+df = assembler.transform(df)
+
+
+# STEP 5: Standardize the input features
+scaler = StandardScaler(
+    inputCol="raw_features",  # Input feature vector
+    outputCol="features",     # Standardized feature vector
+    withMean=True,            # Subtract mean from each feature
+    withStd=True              # Divide by standard deviation
+)
+
+# Calculate mean and standard deviation
+scaler_model = scaler.fit(df)
+
+# Apply standardization
+df = scaler_model.transform(df)
+
+
+# STEP 6: Select features and target label
+data = df.select("features", "label")
+
+
+# STEP 7: Split dataset into training and testing data
+train_data, test_data = data.randomSplit(
+    [0.7, 0.3],  # Approximately 70% training and 30% testing
+    seed=42      # Makes random splitting reproducible
+)
+
+
+# STEP 8: Create Linear SVM classifier
+svm = LinearSVC(
+    featuresCol="features",  # Input feature vector
+    labelCol="label",        # Target label (Pass/Fail)
+    maxIter=100,             # Maximum optimization iterations
+    regParam=0.01            # Regularization strength
+)
+
+
+# STEP 9: Train SVM model
+# SVM learns a decision boundary separating Pass and Fail
+svm_model = svm.fit(train_data)
+
+
+# STEP 10: Make predictions on testing data
+predictions = svm_model.transform(test_data)
+
+
+# STEP 11: Display prediction results
+predictions.select(
+    "label",          # Actual result (0 = Pass, 1 = Fail)
+    "prediction",     # Predicted result (0 = Pass, 1 = Fail)
+    "rawPrediction"   # Raw decision scores for both classes
+).show(truncate=False)
+
+# If label == prediction, classification is correct
+# If label != prediction, classification is incorrect
+# rawPrediction contains decision scores, not probabilities
+
+
+# STEP 12: Evaluate model performance
+for metric in [
+    "accuracy",           # Percentage of correctly classified students
+    "weightedPrecision",  # Precision averaged across classes by support
+    "weightedRecall",     # Recall averaged across classes by support
+    "f1"                  # Weighted F1-score
+]:
+
+    # Create evaluator for the current metric
+    evaluator = MulticlassClassificationEvaluator(
+        labelCol="label",          # Actual labels
+        predictionCol="prediction", # Predicted labels
+        metricName=metric          # Metric to calculate
+    )
+
+    # Calculate metric score
+    score = evaluator.evaluate(predictions)
+
+    # Display evaluation result
+    print(metric, "=", round(score, 4))
+
+
+# STEP 13: Generate confusion matrix counts
+predictions.groupBy(
+    "label",       # Actual class
+    "prediction"   # Predicted class
+).count().orderBy(
+    "label",
+    "prediction"
+).show()
+
+# Interpretation of confusion matrix:
+# Actual Pass (0), Predicted Pass (0) = Correct Pass prediction
+# Actual Pass (0), Predicted Fail (1) = Incorrect prediction
+# Actual Fail (1), Predicted Pass (0) = Incorrect prediction
+# Actual Fail (1), Predicted Fail (1) = Correct Fail prediction
+
+
+# STEP 14: Display numeric label mapping
+for i, name in enumerate(indexer_model.labels):
+    print(i, "=", name)
+
+# Expected output for this dataset:
+# 0 = Pass
+# 1 = Fail
