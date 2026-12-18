@@ -1,0 +1,73 @@
+
+from pyspark.sql import SparkSession
+from pyspark.ml.feature import VectorAssembler, StringIndexer
+from pyspark.ml.classification import DecisionTreeClassifier
+from pyspark.ml.evaluation import MulticlassClassificationEvaluator
+
+# Create Spark session
+spark = SparkSession.builder.getOrCreate()
+
+# Load the dataset
+df = spark.read.csv(
+    "D:/LPU/Cluster Computing/iris.csv",
+    header=True,
+    inferSchema=True
+)
+
+df.show()
+
+# Combine input columns into a feature vector
+vector_assembler = VectorAssembler(
+    inputCols=df.columns[:-1],
+    outputCol="features"
+)
+
+df1 = vector_assembler.transform(df)
+
+# Convert species names into numeric labels
+l_indexer = StringIndexer(
+    inputCol="species",
+    outputCol="labelIndex"
+)
+
+df1 = l_indexer.fit(df1).transform(df1)
+
+# Split data into training and testing
+(trainingData, testData) = df1.randomSplit(
+    [0.7, 0.3],
+    seed=42
+)
+
+# Create Decision Tree model
+dt = DecisionTreeClassifier(
+    labelCol="labelIndex",
+    featuresCol="features"
+)
+
+# Train the model
+model = dt.fit(trainingData)
+
+# Make predictions
+predictions = model.transform(testData)
+
+# Display predictions
+predictions.select(
+    "species",
+    "labelIndex",
+    "prediction"
+).show(10)
+
+# Evaluate model accuracy
+evaluator = MulticlassClassificationEvaluator(
+    labelCol="labelIndex",
+    predictionCol="prediction",
+    metricName="accuracy"
+)
+
+accuracy = evaluator.evaluate(predictions)
+
+print("Decision Tree Accuracy =", accuracy)
+print("Accuracy Percentage =", accuracy * 100)
+
+# Display the learned decision tree
+print(model.toDebugString)
