@@ -1,0 +1,342 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>spark-shell
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.9
+      /_/
+
+Using Scala version 2.13.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_202)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context Web UI available at http://CHARAN:4040
+Spark context available as 'sc' (master = local[*], app id = local-1797612833895).
+Spark session available as 'spark'.
+
+scala> import spark.implicits._
+import spark.implicits._
+
+scala>
+
+scala> val students = Seq(
+     |   (1, "Ravi", "CSE", 85),
+     |   (2, "Arun", "ECE", 72),
+     |   (3, "Kiran", "CSE", 90),
+     |   (4, "Rahul", "IT", 65),
+     |   (5, "Ajay", "ECE", 88),
+     |   (6, "Vijay", "CSE", 75),
+     |   (7, "Meena", "IT", 80)
+     | )
+val students: Seq[(Int, String, String, Int)] = List((1,Ravi,CSE,85), (2,Arun,ECE,72), (3,Kiran,CSE,90), (4,Rahul,IT,65), (5,Ajay,ECE,88), (6,Vijay,CSE,75), (7,Meena,IT,80))
+
+scala>
+
+scala> val df = students.toDF(
+     |   "id", "name", "department", "marks"
+     | )
+val df: org.apache.spark.sql.DataFrame = [id: int, name: string ... 2 more fields]
+
+scala>
+
+scala> df.createOrReplaceTempView("students")
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks ASC
+     | """).show()
+[Stage 0:>                                                          (0 + 7)                                                                             +-----+-----+
+| name|marks|
++-----+-----+
+|Rahul|   65|
+| Arun|   72|
+|Vijay|   75|
+|Meena|   80|
+| Ravi|   85|
+| Ajay|   88|
+|Kiran|   90|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks DESC
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Kiran|   90|
+| Ajay|   88|
+| Ravi|   85|
+|Meena|   80|
+|Vijay|   75|
+| Arun|   72|
+|Rahul|   65|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, department, marks
+     |   FROM students
+     |   ORDER BY department ASC, marks DESC
+     | """).show()
++-----+----------+-----+
+| name|department|marks|
++-----+----------+-----+
+|Kiran|       CSE|   90|
+| Ravi|       CSE|   85|
+|Vijay|       CSE|   75|
+| Ajay|       ECE|   88|
+| Arun|       ECE|   72|
+|Meena|        IT|   80|
+|Rahul|        IT|   65|
++-----+----------+-----+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          AVG(marks) AS average_marks
+     |   FROM students
+     |   GROUP BY department
+     |   ORDER BY average_marks DESC
+     | """).show()
++----------+-----------------+
+|department|    average_marks|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks DESC
+     |   LIMIT 3
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Kiran|   90|
+| Ajay|   88|
+| Ravi|   85|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   WHERE marks > 75
+     |   ORDER BY marks DESC
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Kiran|   90|
+| Ajay|   88|
+| Ravi|   85|
+|Meena|   80|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks ASC
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Rahul|   65|
+| Arun|   72|
+|Vijay|   75|
+|Meena|   80|
+| Ravi|   85|
+| Ajay|   88|
+|Kiran|   90|
++-----+-----+
+
+
+scala> df.orderBy("marks").show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  4|Rahul|        IT|   65|
+|  2| Arun|       ECE|   72|
+|  6|Vijay|       CSE|   75|
+|  7|Meena|        IT|   80|
+|  1| Ravi|       CSE|   85|
+|  5| Ajay|       ECE|   88|
+|  3|Kiran|       CSE|   90|
++---+-----+----------+-----+
+
+
+scala> df.orderBy($"marks".desc).show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  3|Kiran|       CSE|   90|
+|  5| Ajay|       ECE|   88|
+|  1| Ravi|       CSE|   85|
+|  7|Meena|        IT|   80|
+|  6|Vijay|       CSE|   75|
+|  2| Arun|       ECE|   72|
+|  4|Rahul|        IT|   65|
++---+-----+----------+-----+
+
+
+scala> df.orderBy(
+     |   $"department".asc,
+     |   $"marks".desc
+     | ).show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  3|Kiran|       CSE|   90|
+|  1| Ravi|       CSE|   85|
+|  6|Vijay|       CSE|   75|
+|  5| Ajay|       ECE|   88|
+|  2| Arun|       ECE|   72|
+|  7|Meena|        IT|   80|
+|  4|Rahul|        IT|   65|
++---+-----+----------+-----+
+
+
+scala> df.orderBy($"marks".desc).limit(3).show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  3|Kiran|       CSE|   90|
+|  5| Ajay|       ECE|   88|
+|  1| Ravi|       CSE|   85|
++---+-----+----------+-----+
+
+
+scala> // 1. Ascending order
+
+scala> spark.sql("""
+     |   SELECT * FROM students
+     |   ORDER BY marks ASC
+     | """).show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  4|Rahul|        IT|   65|
+|  2| Arun|       ECE|   72|
+|  6|Vijay|       CSE|   75|
+|  7|Meena|        IT|   80|
+|  1| Ravi|       CSE|   85|
+|  5| Ajay|       ECE|   88|
+|  3|Kiran|       CSE|   90|
++---+-----+----------+-----+
+
+
+scala>
+
+scala> // 2. Descending order
+
+scala> spark.sql("""
+     |   SELECT * FROM students
+     |   ORDER BY marks DESC
+     | """).show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  3|Kiran|       CSE|   90|
+|  5| Ajay|       ECE|   88|
+|  1| Ravi|       CSE|   85|
+|  7|Meena|        IT|   80|
+|  6|Vijay|       CSE|   75|
+|  2| Arun|       ECE|   72|
+|  4|Rahul|        IT|   65|
++---+-----+----------+-----+
+
+
+scala>
+
+scala> // 3. Sorting using multiple columns
+
+scala> spark.sql("""
+     |   SELECT name, department, marks
+     |   FROM students
+     |   ORDER BY department ASC, marks DESC
+     | """).show()
++-----+----------+-----+
+| name|department|marks|
++-----+----------+-----+
+|Kiran|       CSE|   90|
+| Ravi|       CSE|   85|
+|Vijay|       CSE|   75|
+| Ajay|       ECE|   88|
+| Arun|       ECE|   72|
+|Meena|        IT|   80|
+|Rahul|        IT|   65|
++-----+----------+-----+
+
+
+scala>
+
+scala> // 4. Grouping and sorting
+
+scala> spark.sql("""
+     |   SELECT department, AVG(marks) AS average
+     |   FROM students
+     |   GROUP BY department
+     |   ORDER BY average DESC
+     | """).show()
++----------+-----------------+
+|department|          average|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala>
+
+scala> // 5. Top three students
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks DESC
+     |   LIMIT 3
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Kiran|   90|
+| Ajay|   88|
+| Ravi|   85|
++-----+-----+
+
+
+scala>
+
+scala> // 6. Filtering and sorting
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   WHERE marks > 75
+     |   ORDER BY marks DESC
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Kiran|   90|
+| Ajay|   88|
+| Ravi|   85|
+|Meena|   80|
++-----+-----+
+
+
+scala>
