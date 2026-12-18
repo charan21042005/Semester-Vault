@@ -1,0 +1,268 @@
+Very important syntax
+
+Traditional explicit return
+
+
+def add(a: Int, b: Int): Int = {
+  return a + b
+}
+
+
+Common Scala style
+
+
+def add(a: Int, b: Int): Int = {
+  a + b
+}
+
+
+Both return the same value.
+
+11. Different types of methods with practical examples
+Let's practise some common method patterns.
+
+
+
+
+
+
+Example 1 – Method to find the square of a number
+
+
+def square(n: Int): Int = {
+  n * n
+}
+
+println(square(5))
+println(square(10))
+
+
+Output:
+25
+100
+
+
+Example 2 – Method to check even or odd
+
+
+def checkEvenOdd(n: Int): String = {
+  if (n % 2 == 0) {
+    "Even"
+  } else {
+    "Odd"
+  }
+}
+
+println(checkEvenOdd(10))
+println(checkEvenOdd(7))
+
+
+Output:
+Even
+Odd
+
+
+Notice that the method returns a String.
+
+
+
+Example 3 – Method to calculate the average
+
+
+def average(a: Double, b: Double): Double = {
+  (a + b) / 2
+}
+
+println(average(80, 90))
+
+
+Output:
+85.0
+
+
+Example 4 – Method with multiple parameters
+
+
+def studentDetails(name: String, marks: Int, grade: Char): Unit = {
+  println("Name: " + name)
+  println("Marks: " + marks)
+  println("Grade: " + grade)
+}
+
+studentDetails("Rahul", 85, 'A')
+
+
+Output:
+Name: Rahul
+Marks: 85
+Grade: A
+
+
+
+
+
+
+----------------------------------------------------------------------
+
+
+
+
+15. Methods in Spark Shell – Practical connection
+Let's connect Scala methods to Spark.
+
+Suppose we have a collection of student marks.
+val marks = List(70, 80, 90, 60, 85)
+
+
+We want to calculate the square of every mark.
+
+First, define a method:
+def square(n: Int): Int = {
+  n * n
+}
+
+
+Now use it with the collection's map() method:
+val result = marks.map(square)
+
+println(result)
+
+
+Output:
+List(4900, 6400, 8100, 3600, 7225)
+
+
+Let's understand the connection:
+- square() is our reusable method.
+- marks is a Scala List.
+- map() applies the method to each element.
+- result stores a new List.
+Now let's use the same method with an RDD.
+val rdd = sc.parallelize(List(1, 2, 3, 4, 5))
+
+def double(n: Int): Int = {
+  n * 2
+}
+
+val result = rdd.map(double)
+
+result.collect()
+
+
+Output:
+Array(2, 4, 6, 8, 10)
+
+
+Here, map() applies the method to each RDD element in distributed processing.
+
+This is an important connection between Scala programming and Apache Spark.
+
+Practical note: Spark serializes the functions and their captured values when sending tasks to executors. For this simple example, the method is straightforward to use.
+
+
+16. Complete practical programs for Spark Shell
+Let's collect the most important practical examples in one place.
+
+Start:
+spark-shell
+
+
+Program 1 – Arithmetic operators
+
+
+val a = 20
+val b = 10
+
+println("Addition: " + (a + b))
+println("Subtraction: " + (a - b))
+println("Multiplication: " + (a * b))
+println("Division: " + (a / b))
+println("Modulus: " + (a % b))
+
+
+Program 2 – Relational operators
+
+
+val a = 10
+val b = 20
+
+println(a == b)
+println(a != b)
+println(a > b)
+println(a < b)
+
+
+Program 3 – Logical operators
+
+
+val age = 20
+val marks = 75
+
+println(age >= 18 && marks >= 40)
+println(age < 18 || marks >= 40)
+println(!(age >= 18))
+
+
+Program 4 – Bitwise operators
+
+
+val a = 5
+val b = 3
+
+println(a & b)
+println(a | b)
+println(a ^ b)
+println(a << 1)
+println(a >> 1)
+
+
+Program 5 – Create and call a method
+
+
+def multiply(a: Int, b: Int): Int = {
+  a * b
+}
+
+val result = multiply(10, 5)
+
+println("Result: " + result)
+
+
+Output:
+Result: 50
+
+
+Program 6 – Student result using a method
+
+
+def checkResult(marks: Int): String = {
+  if (marks >= 40) {
+    "Pass"
+  } else {
+    "Fail"
+  }
+}
+
+println(checkResult(75))
+println(checkResult(30))
+
+
+Output:
+Pass
+Fail
+
+
+Program 7 – Method with default arguments
+
+
+def welcome(name: String = "Student"): Unit = {
+  println("Welcome " + name)
+}
+
+welcome()
+welcome("Rahul")
+
+
+Output:
+Welcome Student
+Welcome Rahul
