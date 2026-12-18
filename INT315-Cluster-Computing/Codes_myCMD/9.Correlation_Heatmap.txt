@@ -1,0 +1,233 @@
+Correlation Heatmap using PySpark – your classroom practical
+
+
+Your uploaded classroom log uses:
+- PySpark DataFrame
+- VectorAssembler
+- Correlation.corr()
+- Pandas
+- Seaborn
+- Matplotlib
+
+It also shows a small dataset with Study_Hours, Marks and Gaming_Hours. 03-12-2026.txt
+
+
+Let's understand that exact workflow.
+
+
+Step 1 – Import libraries
+
+
+from pyspark.ml.feature import VectorAssemblerfrom pyspark.ml.stat import Correlationimport pandas as pdimport seaborn as snsimport matplotlib.pyplot as plt
+
+
+Explanation:
+- VectorAssembler: combines numerical columns into a feature vector.
+- Correlation: calculates a correlation matrix in Spark.
+- pandas: converts the result into a DataFrame suitable for plotting.
+- seaborn: creates the heatmap.
+- matplotlib: controls the figure and displays it.
+
+
+
+Step 2 – Create a dataset
+
+
+This follows the small example in your practical notes:
+
+
+data = [    (1, 20, 5),    (2, 40, 4),    (3, 60, 3),    (4, 80, 2),    (5, 100, 1)]columns = [    "Study_Hours",    "Marks",    "Gaming_Hours"]df = spark.createDataFrame(data, columns)
+
+df.show()
+
+
+We have three numerical variables.
+
+
+
+Step 3 – Calculate individual correlations
+
+
+df.corr("Study_Hours", "Marks")
+
+
+Output:
+1.0
+
+
+This indicates perfect positive correlation.
+
+Now:
+
+df.corr("Gaming_Hours", "Marks")
+
+
+Output:
+
+-1.0
+
+
+This indicates perfect negative correlation.
+
+
+Step 4 – Combine columns using VectorAssembler
+
+assembler = VectorAssembler(    inputCols=columns,    outputCol="features")vector_df = assembler.transform(df)vector_df.show()
+
+
+Why do we do this?
+
+Spark's Correlation.corr() expects a vector column containing the numerical features.
+
+The features column will look like:
+[1.0, 20.0, 5.0]
+[2.0, 40.0, 4.0]
+[3.0, 60.0, 3.0]
+[4.0, 80.0, 2.0]
+[5.0, 100.0, 1.0]
+
+
+Step 5 – Calculate the correlation matrix
+
+matrix = Correlation.corr(    vector_df,    "features").head()[0]
+
+
+Let's understand this line:
+
+- Correlation.corr() calculates the correlation matrix.
+- "features" identifies the vector column.
+- .head() retrieves the first row of the result DataFrame.
+- [0] extracts the matrix stored in that row.
+
+
+Step 6 – Convert the matrix to Pandas
+
+
+corr_df = pd.DataFrame(    matrix.toArray(),    index=columns,    columns=columns)print(corr_df)
+
+
+Why convert to Pandas?
+
+Because Seaborn's heatmap function expects a matrix-like structure, and Pandas DataFrames are convenient for that.
+
+The resulting matrix for our sample data is:
+
+
+	Study_Hours	Marks	Gaming_Hours
+Study_Hours	1.00	1.00	-1.00
+Marks	1.00	1.00	-1.00
+Gaming_Hours	-1.00	-1.00	1.00
+
+
+
+Notice that:
+
+- The diagonal values are always 1 because each variable is perfectly correlated with itself.
+- The matrix is symmetrical.
+- The values above and below the diagonal match.
+
+
+
+Step 7 – Create the heatmap
+
+plt.figure(figsize=(8, 6))sns.heatmap(    corr_df,    annot=True,    cmap="RdYlGn",    vmin=-1,    vmax=1,    fmt=".2f")plt.title("Correlation Heatmap")plt.tight_layout()plt.show()
+
+
+Explanation:
+
+Parameter	Meaning
+
+figsize=(8,6)	Sets the figure size
+annot=True	Displays correlation values inside cells
+"cmap=""RdYlGn"""	Selects the colour map
+vmin=-1	Sets the minimum colour scale
+vmax=1	Sets the maximum colour scale
+"fmt="".2f"""	Displays values up to two decimal places
+plt.title()	Adds a title
+plt.tight_layout()	Adjusts spacing
+plt.show()	Displays the heatmap
+
+
+
+
+
+Complete classroom-style Correlation Heatmap code
+
+
+
+
+from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.stat import Correlation
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Create dataset
+data = [
+    (1, 20, 5),
+    (2, 40, 4),
+    (3, 60, 3),
+    (4, 80, 2),
+    (5, 100, 1)
+]
+
+columns = [
+    "Study_Hours",
+    "Marks",
+    "Gaming_Hours"
+]
+
+df = spark.createDataFrame(data, columns)
+
+df.show()
+
+# Calculate individual correlations
+print(df.corr("Study_Hours", "Marks"))
+print(df.corr("Gaming_Hours", "Marks"))
+
+# Combine numerical columns into vector
+assembler = VectorAssembler(
+    inputCols=columns,
+    outputCol="features"
+)
+
+vector_df = assembler.transform(df)
+
+vector_df.show()
+
+# Calculate correlation matrix
+matrix = Correlation.corr(
+    vector_df,
+    "features"
+).head()[0]
+
+# Convert matrix into Pandas DataFrame
+corr_df = pd.DataFrame(
+    matrix.toArray(),
+    index=columns,
+    columns=columns
+)
+
+print(corr_df)
+
+# Create correlation heatmap
+plt.figure(figsize=(8, 6))
+
+sns.heatmap(
+    corr_df,
+    annot=True,
+    cmap="RdYlGn",
+    vmin=-1,
+    vmax=1,
+    fmt=".2f"
+)
+
+plt.title("Correlation Heatmap")
+plt.tight_layout()
+plt.show()
+
+
+
+
+
