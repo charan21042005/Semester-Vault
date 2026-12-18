@@ -230,6 +230,15 @@ Through this course, students will systematically build mastery across the follo
 
 <br>
 
+## 🧪 Practicals & Lab Manuals Vault
+
+| Practical | Topic | Resources |
+| :---: | :--- | :---: |
+| **📁 Hub** | **INT378 Practicals Directory (All Labs)** | [Open Practicals Hub](./Practicals/README.md) |
+| 🌟 **P01** | **EC2 Instance, VPC Networking, Security Groups & Web Server** | [Read Manual](./Practicals/P01/P01_EC2_VPC_SecurityGroup_WebServer.md) · [Code ZIP](./Practicals/P01/P01_code.zip) |
+
+<br>
+
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0052D4,100:4364F7&height=120&section=footer" width="100%" />
 </div>
