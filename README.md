@@ -55,7 +55,7 @@ This repository serves as the central version-controlled workspace for current a
 
 *   **Distributed Systems Mastery:** Develop a deep understanding of fault-tolerance, high availability, and in-memory data processing using Apache Spark (including complete lab practicals and viva prep in the [INT315 Practical Guide](./INT315-Cluster-Computing/INT315_Complete_Practicals_and_Viva_Master.md)).
 *   **Database Architecture:** Transition from relational paradigms to flexible, scalable, and intelligent NoSQL structures using MongoDB (including complete lab implementations and viva prep in the [CSE494 Practical Manual](./CSE494-Intelligent-NoSQL-Databases/CSE494_Complete_Practical_Manual_Viva_Interview.md)).
-*   **Cloud & DevOps Automation:** Architect scalable multi-cloud infrastructure, codify environments with Terraform, automate CI/CD pipelines, implement Prometheus observability, enforce DevSecOps security, and optimize cloud-native FinOps & governance ([INT378 Course Map](./INT378-Advancements-In-Cloud-And-Devops/Unit-6-Cloud-Native_Development_and_Optimization/U6_8_GrandConsolidation.md)).
+*   **Cloud & DevOps Automation:** Architect scalable multi-cloud infrastructure, codify environments with Terraform, automate CI/CD pipelines, implement Prometheus observability, enforce DevSecOps security, and optimize cloud-native FinOps & governance ([INT378 Course Map](./INT378-Advancements-In-Cloud-And-Devops/Unit-6-Cloud-Native_Development_and_Optimization/U6_8_GrandConsolidation.md) · [Practicals Hub](./INT378-Advancements-In-Cloud-And-Devops/Practicals/README.md)).
 *   **Real-world Application:** Implement end-to-end data pipelines and aggregation frameworks simulating production-level scenarios.
 
 <br>
