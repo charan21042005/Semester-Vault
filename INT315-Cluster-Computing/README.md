@@ -210,6 +210,7 @@ Here is the arsenal of technologies we leverage to process big data at scale:
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **Complete Practical Guide and Viva Bank (Recommended)** | [Read Manual](./INT315_Complete_Practicals_and_Viva_Master.md) |
+| 💻 **CMD** | **Classroom PySpark, Scala, GraphX & Spark SQL CMD Logs (16 Files)** | [Browse Codes_myCMD](./Codes_myCMD/README.md) |
 
 <br>
 
