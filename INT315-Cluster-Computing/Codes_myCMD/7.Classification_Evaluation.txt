@@ -1,0 +1,141 @@
+How to calculate classification metrics in PySpark
+Now let's connect this to your classroom SVM code.
+
+Your classroom SVM practical uses:
+- MulticlassClassificationEvaluator
+- accuracy
+- weightedPrecision
+- weightedRecall
+- f1
+- groupBy("label", "prediction") for confusion matrix counts.
+
+
+
+
+Step 1 – Suppose predictions already exist
+
+predictions = svm_model.transform(test_data)
+
+predictions.select(
+    "label",
+    "prediction",
+    "rawPrediction"
+).show(truncate=False)
+
+
+
+
+Here:
+- label = actual class.
+- prediction = predicted class.
+- rawPrediction = raw decision scores from SVM.
+Remember: SVM's rawPrediction is not a probability.
+
+
+
+
+Step 2 – Calculate accuracy, weighted precision, weighted recall and F1
+
+from pyspark.ml.evaluation import MulticlassClassificationEvaluator
+
+for metric in [
+    "accuracy",
+    "weightedPrecision",
+    "weightedRecall",
+    "f1"
+]:
+
+    evaluator = MulticlassClassificationEvaluator(
+        labelCol="label",
+        predictionCol="prediction",
+        metricName=metric
+    )
+
+    score = evaluator.evaluate(predictions)
+
+    print(metric, "=", round(score, 4))
+
+
+
+
+
+
+Let's understand each line.
+- MulticlassClassificationEvaluator evaluates classification predictions.
+- labelCol identifies the actual class.
+- predictionCol identifies the predicted class.
+- metricName tells Spark which metric to calculate.
+- evaluate() calculates the score.
+
+
+
+What does weighted mean?
+
+In a multiclass evaluator, weighted precision and weighted recall calculate the metric for each class and combine them using the number of actual records in each class as weights.
+
+F1 is also calculated as a weighted average across classes.
+
+Therefore, these values may differ from the positive-class Precision, Recall and F1 that we calculated manually.
+
+
+Step 3 – Generate confusion matrix counts
+
+This is exactly the style used in your classroom practical:
+
+predictions.groupBy(
+    "label",
+    "prediction"
+).count().orderBy(
+    "label",
+    "prediction"
+).show()
+
+
+
+
+
+Explanation:
+- groupBy("label", "prediction") groups records by actual and predicted classes.
+- count() counts records in each combination.
+- orderBy() sorts the results for easier reading.
+- show() displays the counts.
+
+
+For example, the output could look like:
+
++-----+----------+-----+
+|label|prediction|count|
++-----+----------+-----+
+|  0.0|       0.0|   25|
+|  0.0|       1.0|    5|
+|  1.0|       0.0|    2|
+|  1.0|       1.0|   18|
++-----+----------+-----+
+
+
+
+
+
+
+These are our illustrative example counts, not a recorded result from your dataset.
+
+
+Step 4 – Understand the label mapping
+Your classroom code also prints the original category names:
+
+for i, name in enumerate(indexer_model.labels):
+    print(i, "=", name)
+
+Your classroom notes show the mapping:
+0 = Pass
+1 = Fail
+
+
+This matters because numeric labels alone do not tell us which class is Pass or Fail.
+
+
+
+
+
+
+
