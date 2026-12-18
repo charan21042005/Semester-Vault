@@ -1,0 +1,65 @@
+
+from pyspark.sql import SparkSession
+from pyspark.ml.feature import VectorAssembler, StandardScaler
+from pyspark.ml.clustering import KMeans
+from pyspark.ml.evaluation import ClusteringEvaluator
+
+# Create Spark session
+spark = SparkSession.builder.getOrCreate()
+
+# Load dataset
+df = spark.read.csv(
+    "D:/LPU/Cluster Computing/iris.csv",
+    header=True,
+    inferSchema=True
+)
+
+# Combine input columns
+assembler = VectorAssembler(
+    inputCols=df.columns[:-1],
+    outputCol="features"
+)
+
+df1 = assembler.transform(df)
+
+# Standardise the features
+scaler = StandardScaler(
+    inputCol="features",
+    outputCol="scaledFeatures",
+    withStd=True,
+    withMean=True
+)
+
+scaler_model = scaler.fit(df1)
+df2 = scaler_model.transform(df1)
+
+# Create K-means model
+kmeans = KMeans(
+    featuresCol="scaledFeatures",
+    predictionCol="prediction",
+    k=3,
+    seed=42
+)
+
+# Train the model
+model = kmeans.fit(df2)
+
+# Predict clusters
+predictions = model.transform(df2)
+
+# Display results
+predictions.select(
+    "scaledFeatures",
+    "prediction"
+).show(10, truncate=False)
+
+# Evaluate clustering
+evaluator = ClusteringEvaluator(
+    featuresCol="scaledFeatures",
+    predictionCol="prediction",
+    metricName="silhouette"
+)
+
+score = evaluator.evaluate(predictions)
+
+print("Silhouette Score =", score)
