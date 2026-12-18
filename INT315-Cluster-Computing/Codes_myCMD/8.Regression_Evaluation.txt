@@ -1,0 +1,82 @@
+Calculate R², RMSE and MAE using PySpark
+Now let's connect these metrics to your Linear Regression practical.
+
+Spark provides RegressionEvaluator for regression evaluation.
+
+
+Step 1 – Import the evaluator
+
+from pyspark.ml.evaluation import RegressionEvaluator
+
+
+Step 2 – Generate predictions
+
+Assuming your regression model is already trained:
+
+predictions = model.transform(testData)predictions.select(    "Marks",    "prediction").show()
+
+
+Here:
+
+- Marks = actual value.
+- prediction = model's predicted value.
+
+
+Step 3 – Calculate RMSE
+
+evaluator = RegressionEvaluator(    labelCol="Marks",    predictionCol="prediction",    metricName="rmse")rmse = evaluator.evaluate(predictions)print("RMSE =", rmse)
+
+
+Step 4 – Calculate MAE
+
+evaluator = RegressionEvaluator(    labelCol="Marks",    predictionCol="prediction",    metricName="mae")mae = evaluator.evaluate(predictions)print("MAE =", mae)
+
+
+Step 5 – Calculate R²
+
+evaluator = RegressionEvaluator(    labelCol="Marks",    predictionCol="prediction",    metricName="r2")r2 = evaluator.evaluate(predictions)print("R2 =", r2)
+
+
+Complete regression evaluation code
+
+
+from pyspark.ml.evaluation import RegressionEvaluator
+
+# Generate predictions
+predictions = model.transform(testData)
+
+# Display actual and predicted values
+predictions.select(
+    "Marks",
+    "prediction"
+).show()
+
+# Calculate RMSE
+evaluator = RegressionEvaluator(
+    labelCol="Marks",
+    predictionCol="prediction",
+    metricName="rmse"
+)
+
+rmse = evaluator.evaluate(predictions)
+print("RMSE =", rmse)
+
+# Calculate MAE
+evaluator = RegressionEvaluator(
+    labelCol="Marks",
+    predictionCol="prediction",
+    metricName="mae"
+)
+
+mae = evaluator.evaluate(predictions)
+print("MAE =", mae)
+
+# Calculate R2
+evaluator = RegressionEvaluator(
+    labelCol="Marks",
+    predictionCol="prediction",
+    metricName="r2"
+)
+
+r2 = evaluator.evaluate(predictions)
+print("R2 =", r2)
