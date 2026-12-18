@@ -1,0 +1,74 @@
+
+from pyspark.sql import SparkSession
+
+from pyspark.ml.feature import VectorAssembler
+from pyspark.ml.classification import NaiveBayes
+from pyspark.ml.evaluation import MulticlassClassificationEvaluator
+
+# Create Spark session
+spark = SparkSession.builder.getOrCreate()
+
+# Load dataset
+data = spark.read.csv(
+    "D:/LPU/Cluster Computing/heart_disease_dataset.csv",
+    header=True,
+    inferSchema=True
+)
+
+data.show()
+
+# Combine input columns into a feature vector
+assembler = VectorAssembler(
+    inputCols=[
+        "age",
+        "trestbps",
+        "chol",
+        "thalach"
+    ],
+    outputCol="features"
+)
+
+data2 = assembler.transform(data)
+
+# Select features and target
+data2 = data2.select(
+    "features",
+    "target"
+)
+
+# Split data into training and testing
+train, test = data2.randomSplit(
+    [0.7, 0.3],
+    seed=42
+)
+
+# Create Gaussian Naive Bayes classifier
+nb = NaiveBayes(
+    featuresCol="features",
+    labelCol="target",
+    modelType="gaussian"
+)
+
+# Train the model
+model = nb.fit(train)
+
+# Make predictions
+predictions = model.transform(test)
+
+# Display predictions
+predictions.select(
+    "target",
+    "probability",
+    "prediction"
+).show(10)
+
+# Evaluate accuracy
+evaluator = MulticlassClassificationEvaluator(
+    labelCol="target",
+    predictionCol="prediction",
+    metricName="accuracy"
+)
+
+accuracy = evaluator.evaluate(predictions)
+
+print("Gaussian Naive Bayes Accuracy =", accuracy)
