@@ -1,0 +1,349 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>spark-shell
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.9
+      /_/
+
+Using Scala version 2.13.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_202)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context Web UI available at http://CHARAN:4040
+Spark context available as 'sc' (master = local[*], app id = local-1797612099910).
+Spark session available as 'spark'.
+
+scala> import spark.implicits._
+import spark.implicits._
+
+scala> import spark.implicits._
+import spark.implicits._
+
+scala>
+
+scala> val students = Seq(
+     |   (1, "Ravi", "CSE", 85),
+     |   (2, "Arun", "ECE", 72),
+     |   (3, "Kiran", "CSE", 90),
+     |   (4, "Rahul", "IT", 65),
+     |   (5, "Ajay", "ECE", 88),
+     |   (6, "Vijay", "CSE", 75),
+     |   (7, "Meena", "IT", 80)
+     | )
+val students: Seq[(Int, String, String, Int)] = List((1,Ravi,CSE,85), (2,Arun,ECE,72), (3,Kiran,CSE,90), (4,Rahul,IT,65), (5,Ajay,ECE,88), (6,Vijay,CSE,75), (7,Meena,IT,80))
+
+scala>
+
+scala> val df = students.toDF(
+     |   "id", "name", "department", "marks"
+     | )
+val df: org.apache.spark.sql.DataFrame = [id: int, name: string ... 2 more fields]
+
+scala>
+
+scala> df.show()
++---+-----+----------+-----+
+| id| name|department|marks|
++---+-----+----------+-----+
+|  1| Ravi|       CSE|   85|
+|  2| Arun|       ECE|   72|
+|  3|Kiran|       CSE|   90|
+|  4|Rahul|        IT|   65|
+|  5| Ajay|       ECE|   88|
+|  6|Vijay|       CSE|   75|
+|  7|Meena|        IT|   80|
++---+-----+----------+-----+
+
+
+scala> df.createOrReplaceTempView("students")
+
+scala> spark.sql("""
+     |   SELECT department
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
+[Stage 0:>                                                          (0 + 7)                                                                             +----------+
+|department|
++----------+
+|       CSE|
+|       ECE|
+|        IT|
++----------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          COUNT(*) AS total_students
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+--------------+
+|department|total_students|
++----------+--------------+
+|       CSE|             3|
+|       ECE|             2|
+|        IT|             2|
++----------+--------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          AVG(marks) AS average_marks
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-----------------+
+|department|    average_marks|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          SUM(marks) AS total_marks
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-----------+
+|department|total_marks|
++----------+-----------+
+|       CSE|        250|
+|       ECE|        160|
+|        IT|        145|
++----------+-----------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          MIN(marks) AS minimum_marks
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-------------+
+|department|minimum_marks|
++----------+-------------+
+|       CSE|           75|
+|       ECE|           72|
+|        IT|           65|
++----------+-------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          MAX(marks) AS maximum_marks
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-------------+
+|department|maximum_marks|
++----------+-------------+
+|       CSE|           90|
+|       ECE|           88|
+|        IT|           80|
++----------+-------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          marks,
+     |          COUNT(*) AS total_students
+     |   FROM students
+     |   GROUP BY department, marks
+     | """).show()
++----------+-----+--------------+
+|department|marks|total_students|
++----------+-----+--------------+
+|       CSE|   85|             1|
+|       ECE|   72|             1|
+|       CSE|   90|             1|
+|        IT|   65|             1|
+|       ECE|   88|             1|
+|       CSE|   75|             1|
+|        IT|   80|             1|
++----------+-----+--------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          AVG(marks) AS average_marks
+     |   FROM students
+     |   GROUP BY department
+     |   HAVING AVG(marks) > 75
+     | """).show()
++----------+-----------------+
+|department|    average_marks|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
++----------+-----------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          AVG(marks) AS average_marks
+     |   FROM students
+     |   WHERE marks >= 70
+     |   GROUP BY department
+     |   HAVING AVG(marks) > 75
+     | """).show()
++----------+-----------------+
+|department|    average_marks|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             80.0|
++----------+-----------------+
+
+
+scala> spark.sql("""
+     |   SELECT department,
+     |          AVG(marks) AS average_marks
+     |   FROM students
+     |   GROUP BY department
+     |   ORDER BY average_marks DESC
+     | """).show()
++----------+-----------------+
+|department|    average_marks|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala> df.groupBy("department").count().show()
++----------+-----+
+|department|count|
++----------+-----+
+|       CSE|    3|
+|       ECE|    2|
+|        IT|    2|
++----------+-----+
+
+
+scala> df.groupBy("department").avg("marks").show()
++----------+-----------------+
+|department|       avg(marks)|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala> // Count students in each department
+
+scala> spark.sql("""
+     |   SELECT department, COUNT(*) AS total
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-----+
+|department|total|
++----------+-----+
+|       CSE|    3|
+|       ECE|    2|
+|        IT|    2|
++----------+-----+
+
+
+scala>
+
+scala> // Average marks
+
+scala> spark.sql("""
+     |   SELECT department, AVG(marks) AS average
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-----------------+
+|department|          average|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala>
+
+scala> // Total marks
+
+scala> spark.sql("""
+     |   SELECT department, SUM(marks) AS total_marks
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-----------+
+|department|total_marks|
++----------+-----------+
+|       CSE|        250|
+|       ECE|        160|
+|        IT|        145|
++----------+-----------+
+
+
+scala>
+
+scala> // Highest marks
+
+scala> spark.sql("""
+     |   SELECT department, MAX(marks) AS highest
+     |   FROM students
+     |   GROUP BY department
+     | """).show()
++----------+-------+
+|department|highest|
++----------+-------+
+|       CSE|     90|
+|       ECE|     88|
+|        IT|     80|
++----------+-------+
+
+
+scala>
+
+scala> // Filter groups using HAVING
+
+scala> spark.sql("""
+     |   SELECT department, AVG(marks) AS average
+     |   FROM students
+     |   GROUP BY department
+     |   HAVING AVG(marks) > 75
+     | """).show()
++----------+-----------------+
+|department|          average|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
++----------+-----------------+
+
+
+scala>
+
+scala> // Group and sort
+
+scala> spark.sql("""
+     |   SELECT department, AVG(marks) AS average
+     |   FROM students
+     |   GROUP BY department
+     |   ORDER BY average DESC
+     | """).show()
++----------+-----------------+
+|department|          average|
++----------+-----------------+
+|       CSE|83.33333333333333|
+|       ECE|             80.0|
+|        IT|             72.5|
++----------+-----------------+
+
+
+scala>
