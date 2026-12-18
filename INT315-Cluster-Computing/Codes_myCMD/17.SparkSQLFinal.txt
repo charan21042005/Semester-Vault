@@ -1,0 +1,569 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>spark-shell
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+Welcome to
+      ____              __
+     / __/__  ___ _____/ /__
+    _\ \/ _ \/ _ `/ __/  '_/
+   /___/ .__/\_,_/_/ /_/\_\   version 3.5.9
+      /_/
+
+Using Scala version 2.13.8 (Java HotSpot(TM) 64-Bit Server VM, Java 1.8.0_202)
+Type in expressions to have them evaluated.
+Type :help for more information.
+Spark context Web UI available at http://CHARAN:4040
+Spark context available as 'sc' (master = local[*], app id = local-1797614887218).
+Spark session available as 'spark'.
+
+scala> import spark.implicits._
+import spark.implicits._
+
+scala> val studentRDD = sc.parallelize(Seq(
+     |   (1, "Ravi", 101, 85),
+     |   (2, "Arun", 102, 72),
+     |   (3, "Kiran", 101, 90),
+     |   (4, "Rahul", 103, 65),
+     |   (5, "Ajay", 102, 88),
+     |   (6, "Vijay", 101, 75),
+     |   (7, "Meena", 103, 80),
+     |   (8, "Nisha", 104, 92)
+     | ))
+val studentRDD: org.apache.spark.rdd.RDD[(Int, String, Int, Int)] = ParallelCollectionRDD[0] at parallelize at <console>:1
+
+scala> val studentDF = studentRDD.toDF(
+     |   "student_id",
+     |   "name",
+     |   "dept_id",
+     |   "marks"
+     | )
+val studentDF: org.apache.spark.sql.DataFrame = [student_id: int, name: string ... 2 more fields]
+
+scala> studentDF.show()
++----------+-----+-------+-----+
+|student_id| name|dept_id|marks|
++----------+-----+-------+-----+
+|         1| Ravi|    101|   85|
+|         2| Arun|    102|   72|
+|         3|Kiran|    101|   90|
+|         4|Rahul|    103|   65|
+|         5| Ajay|    102|   88|
+|         6|Vijay|    101|   75|
+|         7|Meena|    103|   80|
+|         8|Nisha|    104|   92|
++----------+-----+-------+-----+
+
+
+scala> studentDF.printSchema()
+root
+ |-- student_id: integer (nullable = false)
+ |-- name: string (nullable = true)
+ |-- dept_id: integer (nullable = false)
+ |-- marks: integer (nullable = false)
+
+
+scala> val departmentRDD = sc.parallelize(Seq(
+     |   (101, "CSE"),
+     |   (102, "ECE"),
+     |   (103, "IT"),
+     |   (105, "Mechanical")
+     | ))
+val departmentRDD: org.apache.spark.rdd.RDD[(Int, String)] = ParallelCollectionRDD[4] at parallelize at <console>:1
+
+scala> val departmentDF = departmentRDD.toDF(
+     |   "dept_id",
+     |   "dept_name"
+     | )
+val departmentDF: org.apache.spark.sql.DataFrame = [dept_id: int, dept_name: string]
+
+scala> departmentDF.show()
++-------+----------+
+|dept_id| dept_name|
++-------+----------+
+|    101|       CSE|
+|    102|       ECE|
+|    103|        IT|
+|    105|Mechanical|
++-------+----------+
+
+
+scala> studentDF.createOrReplaceTempView("students")
+
+scala>
+
+scala> departmentDF.createOrReplaceTempView("departments")
+
+scala> spark.sql("SELECT * FROM students").show()
++----------+-----+-------+-----+
+|student_id| name|dept_id|marks|
++----------+-----+-------+-----+
+|         1| Ravi|    101|   85|
+|         2| Arun|    102|   72|
+|         3|Kiran|    101|   90|
+|         4|Rahul|    103|   65|
+|         5| Ajay|    102|   88|
+|         6|Vijay|    101|   75|
+|         7|Meena|    103|   80|
+|         8|Nisha|    104|   92|
++----------+-----+-------+-----+
+
+
+scala> spark.sql("""
+     |   SELECT *
+     |   FROM students
+     | """).show()
++----------+-----+-------+-----+
+|student_id| name|dept_id|marks|
++----------+-----+-------+-----+
+|         1| Ravi|    101|   85|
+|         2| Arun|    102|   72|
+|         3|Kiran|    101|   90|
+|         4|Rahul|    103|   65|
+|         5| Ajay|    102|   88|
+|         6|Vijay|    101|   75|
+|         7|Meena|    103|   80|
+|         8|Nisha|    104|   92|
++----------+-----+-------+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+| Ravi|   85|
+| Arun|   72|
+|Kiran|   90|
+|Rahul|   65|
+| Ajay|   88|
+|Vijay|   75|
+|Meena|   80|
+|Nisha|   92|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   WHERE marks > 80
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+| Ravi|   85|
+|Kiran|   90|
+| Ajay|   88|
+|Nisha|   92|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT DISTINCT dept_id
+     |   FROM students
+     | """).show()
++-------+
+|dept_id|
++-------+
+|    101|
+|    102|
+|    103|
+|    104|
++-------+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   WHERE marks BETWEEN 75 AND 90
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+| Ravi|   85|
+|Kiran|   90|
+| Ajay|   88|
+|Vijay|   75|
+|Meena|   80|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, dept_id
+     |   FROM students
+     |   WHERE dept_id IN (101, 103)
+     | """).show()
++-----+-------+
+| name|dept_id|
++-----+-------+
+| Ravi|    101|
+|Kiran|    101|
+|Rahul|    103|
+|Vijay|    101|
+|Meena|    103|
++-----+-------+
+
+
+scala> spark.sql("""
+     |   SELECT s.student_id, s.name, d.dept_name, s.marks
+     |   FROM students s
+     |   INNER JOIN departments d
+     |   ON s.dept_id = d.dept_id
+     | """).show()
++----------+-----+---------+-----+
+|student_id| name|dept_name|marks|
++----------+-----+---------+-----+
+|         1| Ravi|      CSE|   85|
+|         3|Kiran|      CSE|   90|
+|         6|Vijay|      CSE|   75|
+|         2| Arun|      ECE|   72|
+|         5| Ajay|      ECE|   88|
+|         4|Rahul|       IT|   65|
+|         7|Meena|       IT|   80|
++----------+-----+---------+-----+
+
+
+scala> spark.sql("""
+     |   SELECT s.name, s.dept_id, d.dept_name
+     |   FROM students s
+     |   LEFT OUTER JOIN departments d
+     |   ON s.dept_id = d.dept_id
+     | """).show()
++-----+-------+---------+
+| name|dept_id|dept_name|
++-----+-------+---------+
+| Ravi|    101|      CSE|
+| Arun|    102|      ECE|
+|Kiran|    101|      CSE|
+|Rahul|    103|       IT|
+| Ajay|    102|      ECE|
+|Vijay|    101|      CSE|
+|Meena|    103|       IT|
+|Nisha|    104|     NULL|
++-----+-------+---------+
+
+
+scala> spark.sql("""
+     |   SELECT s.name, d.dept_id, d.dept_name
+     |   FROM students s
+     |   RIGHT OUTER JOIN departments d
+     |   ON s.dept_id = d.dept_id
+     | """).show()
++-----+-------+----------+
+| name|dept_id| dept_name|
++-----+-------+----------+
+|Vijay|    101|       CSE|
+|Kiran|    101|       CSE|
+| Ravi|    101|       CSE|
+| Ajay|    102|       ECE|
+| Arun|    102|       ECE|
+|Meena|    103|        IT|
+|Rahul|    103|        IT|
+| NULL|    105|Mechanical|
++-----+-------+----------+
+
+
+scala> spark.sql("""
+     |   SELECT s.name, d.dept_name
+     |   FROM students s
+     |   FULL OUTER JOIN departments d
+     |   ON s.dept_id = d.dept_id
+     | """).show()
++-----+----------+
+| name| dept_name|
++-----+----------+
+| Ravi|       CSE|
+|Kiran|       CSE|
+|Vijay|       CSE|
+| Arun|       ECE|
+| Ajay|       ECE|
+|Rahul|        IT|
+|Meena|        IT|
+|Nisha|      NULL|
+| NULL|Mechanical|
++-----+----------+
+
+
+scala> spark.sql("""
+     |   SELECT dept_id, COUNT(*) AS total_students
+     |   FROM students
+     |   GROUP BY dept_id
+     | """).show()
++-------+--------------+
+|dept_id|total_students|
++-------+--------------+
+|    101|             3|
+|    102|             2|
+|    103|             2|
+|    104|             1|
++-------+--------------+
+
+
+scala> spark.sql("""
+     |   SELECT dept_id, AVG(marks) AS average_marks
+     |   FROM students
+     |   GROUP BY dept_id
+     | """).show()
++-------+-----------------+
+|dept_id|    average_marks|
++-------+-----------------+
+|    101|83.33333333333333|
+|    102|             80.0|
+|    103|             72.5|
+|    104|             92.0|
++-------+-----------------+
+
+
+scala> spark.sql("""
+     |   SELECT dept_id, AVG(marks) AS average_marks
+     |   FROM students
+     |   GROUP BY dept_id
+     |   HAVING AVG(marks) > 80
+     | """).show()
++-------+-----------------+
+|dept_id|    average_marks|
++-------+-----------------+
+|    101|83.33333333333333|
+|    104|             92.0|
++-------+-----------------+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks ASC
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Rahul|   65|
+| Arun|   72|
+|Vijay|   75|
+|Meena|   80|
+| Ravi|   85|
+| Ajay|   88|
+|Kiran|   90|
+|Nisha|   92|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks DESC
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Nisha|   92|
+|Kiran|   90|
+| Ajay|   88|
+| Ravi|   85|
+|Meena|   80|
+|Vijay|   75|
+| Arun|   72|
+|Rahul|   65|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, dept_id, marks
+     |   FROM students
+     |   ORDER BY dept_id ASC, marks DESC
+     | """).show()
++-----+-------+-----+
+| name|dept_id|marks|
++-----+-------+-----+
+|Kiran|    101|   90|
+| Ravi|    101|   85|
+|Vijay|    101|   75|
+| Ajay|    102|   88|
+| Arun|    102|   72|
+|Meena|    103|   80|
+|Rahul|    103|   65|
+|Nisha|    104|   92|
++-----+-------+-----+
+
+
+scala> spark.sql("""
+     |   SELECT name, marks
+     |   FROM students
+     |   ORDER BY marks DESC
+     |   LIMIT 3
+     | """).show()
++-----+-----+
+| name|marks|
++-----+-----+
+|Nisha|   92|
+|Kiran|   90|
+| Ajay|   88|
++-----+-----+
+
+
+scala> spark.sql("""
+     |   SELECT COUNT(*) AS total_students
+     |   FROM students
+     | """).show()
++--------------+
+|total_students|
++--------------+
+|             8|
++--------------+
+
+
+scala> spark.sql("""
+     |   SELECT SUM(marks) AS total_marks
+     |   FROM students
+     | """).show()
++-----------+
+|total_marks|
++-----------+
+|        647|
++-----------+
+
+
+scala> spark.sql("""
+     |   SELECT AVG(marks) AS average_marks
+     |   FROM students
+     | """).show()
++-------------+
+|average_marks|
++-------------+
+|       80.875|
++-------------+
+
+
+scala> spark.sql("""
+     |   SELECT MIN(marks) AS minimum_marks
+     |   FROM students
+     | """).show()
++-------------+
+|minimum_marks|
++-------------+
+|           65|
++-------------+
+
+
+scala> spark.sql("""
+     |   SELECT MAX(marks) AS maximum_marks
+     |   FROM students
+     | """).show()
++-------------+
+|maximum_marks|
++-------------+
+|           92|
++-------------+
+
+
+scala> spark.sql("""
+     |   SELECT
+     |     COUNT(*) AS total_students,
+     |     SUM(marks) AS total_marks,
+     |     AVG(marks) AS average_marks,
+     |     MIN(marks) AS minimum_marks,
+     |     MAX(marks) AS maximum_marks
+     |   FROM students
+     | """).show()
++--------------+-----------+-------------+-------------+-------------+
+|total_students|total_marks|average_marks|minimum_marks|maximum_marks|
++--------------+-----------+-------------+-------------+-------------+
+|             8|        647|       80.875|           65|           92|
++--------------+-----------+-------------+-------------+-------------+
+
+
+scala> spark.sql("""
+     |   SELECT name
+     |   FROM students
+     |   WHERE name LIKE 'R%'
+     | """).show()
++-----+
+| name|
++-----+
+| Ravi|
+|Rahul|
++-----+
+
+
+scala> spark.sql("""
+     |   SELECT name
+     |   FROM students
+     |   WHERE name LIKE '%i'
+     | """).show()
++----+
+|name|
++----+
+|Ravi|
++----+
+
+
+scala> spark.sql("""
+     |   SELECT name
+     |   FROM students
+     |   WHERE name LIKE '%a%'
+     | """).show()
++-----+
+| name|
++-----+
+| Ravi|
+|Kiran|
+|Rahul|
+| Ajay|
+|Vijay|
+|Meena|
+|Nisha|
++-----+
+
+
+scala> spark.sql("""
+     |   SELECT name
+     |   FROM students
+     |   WHERE name LIKE '____'
+     | """).show()
++----+
+|name|
++----+
+|Ravi|
+|Arun|
+|Ajay|
++----+
+
+
+scala> spark.sql("""
+     |   SELECT name
+     |   FROM students
+     |   WHERE name LIKE '_a%'
+     | """).show()
++-----+
+| name|
++-----+
+| Ravi|
+|Rahul|
++-----+
+
+
+scala> spark.sql("""
+     |   SELECT
+     |     d.dept_name,
+     |     COUNT(s.student_id) AS total_students,
+     |     AVG(s.marks) AS average_marks
+     |   FROM students s
+     |   INNER JOIN departments d
+     |   ON s.dept_id = d.dept_id
+     |   WHERE s.marks >= 70
+     |   GROUP BY d.dept_name
+     |   HAVING AVG(s.marks) > 75
+     |   ORDER BY average_marks DESC
+     | """).show()
++---------+--------------+-----------------+
+|dept_name|total_students|    average_marks|
++---------+--------------+-----------------+
+|      CSE|             3|83.33333333333333|
+|      ECE|             2|             80.0|
+|       IT|             1|             80.0|
++---------+--------------+-----------------+
+
+
+scala>
