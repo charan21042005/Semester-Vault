@@ -28,6 +28,7 @@ We move beyond bare virtual machines and static deployments into the **Cloud-Nat
 > ### 🧪 Hands-On Practicals & Lab Manuals Vault
 > Looking for complete step-by-step lab manuals, automation scripts, troubleshooting guides, and cleanup checklists? Explore the **[INT378 Practicals Hub](./Practicals/README.md)**!
 > * **Available Now — [P01: EC2, VPC Networking, Security Groups & Web Server](./Practicals/P01/P01_EC2_VPC_SecurityGroup_WebServer.md):** Full console + automated AWS CLI workflow (`01_create_vpc.sh`, `02_launch_ec2.sh`, `99_cleanup.sh`), Nginx reverse proxy, and Flask/Gunicorn app deployment.
+> * **Available Now — [P02: IAM Users, Groups, Roles, Custom Policies, MFA & RBAC](./Practicals/P02/P02_IAM_Users_Groups_Roles_MFA_RBAC.md):** Least-privilege policies, MFA enforcement, STS `AssumeRole`, CLI automation (`01_setup_iam.sh`, `02_assume_role_with_mfa.sh`, `99_cleanup_iam.sh`), and offline policy simulation.
 
 <br>
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0052D4,50:4364F7,100:6FB1FC&height=2" width="100%"/>
