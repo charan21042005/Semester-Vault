@@ -44,13 +44,30 @@ This directory contains dedicated, end-to-end **lab manuals, automation scripts,
 
 </details>
 
+<details open>
+<summary><b>🔐 Practical 2 (P02): IAM Users, Groups, Roles, Custom Policies, MFA & RBAC</b></summary>
+<br>
+
+* **Objective:** Create IAM users, groups (`Developers`, `Auditors`, `AllUsers`), roles (`S3ReportsReaderRole`), and custom least-privilege policies (`S3ReadReports`, `Ec2DevStartStop`, `EnforceMFA`), configure MFA enforcement, test STS role assumption, and verify RBAC permissions.
+* **Linked Unit:** Unit V — DevSecOps and Cloud Security.
+* **Included Workflows:** Step-by-step AWS Console guide, CLI scripts (`01_setup_iam.sh`, `02_assume_role_with_mfa.sh`, `99_cleanup_iam.sh`), and an offline policy simulator.
+
+<br>
+
+**📖 Practical 2 Study Materials & Artifacts:**
+| Type | File Name | Action |
+| :---: | :--- | :---: |
+| 🌟 **MD** | **P02: IAM Users, Groups, Roles, MFA & RBAC Manual (Recommended)** | [Read Manual](./P02/P02_IAM_Users_Groups_Roles_MFA_RBAC.md) |
+
+</details>
+
 <details>
-<summary><b>🚀 Upcoming Practicals (P02 – P11)</b></summary>
+<summary><b>🚀 Upcoming Practicals (P03 – P11)</b></summary>
 <br>
 
 | Practical | Focus Area | Status |
 | :---: | :--- | :---: |
-| **P02 – P11** | IAM & RBAC, CloudFormation, Docker, Terraform, Jenkins CI/CD, DevSecOps, Prometheus, Grafana, AWS Lambda, and Cost Optimization | *In Progress* |
+| **P03 – P11** | CloudFormation, Docker, Terraform, Jenkins CI/CD, DevSecOps, Prometheus, Grafana, AWS Lambda, and Cost Optimization | *In Progress* |
 
 </details>
 
