@@ -1,0 +1,81 @@
+Start Kafka – Step-by-step
+Now we'll start the actual Kafka environment.
+
+Keep each server window open while performing the practical.
+
+
+
+Step 1 – Start ZooKeeper (Terminal 1)
+Open the first Command Prompt.
+
+Execute:
+
+
+zookeeper-server-start.bat C:\kafka\config\zookeeper.properties
+
+
+Step 2 – Start Kafka Broker (Terminal 2)
+Open a second Command Prompt.
+
+Execute:
+
+
+kafka-server-start.bat C:\kafka\config\server.properties
+
+
+
+Step 3 – Create the topic (Terminal 3)
+Open a third Command Prompt.
+
+Execute:
+
+
+kafka-topics.bat --create --bootstrap-server localhost:9092 --topic test
+
+
+Expected response:
+Created topic test.
+
+
+To verify the topic:
+
+
+kafka-topics.bat --list --bootstrap-server localhost:9092
+
+
+Expected output:
+test
+
+
+To see topic details:
+
+kafka-topics.bat --describe --bootstrap-server localhost:9092 --topic test
+
+
+
+
+Step 4 – Start the Kafka Producer (Terminal 3)
+In the same terminal, execute:
+
+
+kafka-console-producer.bat --broker-list localhost:9092 --topic test
+
+
+You should get an interactive prompt:
+>
+
+
+Now type:
+{"Name":"John","Age":"31","Gender":"Male"}
+
+
+Press Enter.
+
+Then type another message:
+{"Name":"Priya","Age":"25","Gender":"Female"}
+
+
+And another:
+{"Name":"Arun","Age":"28","Gender":"Male"}
+
+
