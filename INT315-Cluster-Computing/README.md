@@ -28,7 +28,7 @@ Welcome to the core of modern data engineering! **INT315** is an industry-grade 
 > * **All Practicals Covered:** From Spark installation and RDD transformations to Spark SQL, Streaming with Kafka, GraphX, and PySpark MLlib.
 > * **Standard Exam Format:** Aim $\rightarrow$ Theory $\rightarrow$ Steps $\rightarrow$ Runnable Code $\rightarrow$ Expected Output $\rightarrow$ Line-by-Line Explanation $\rightarrow$ Common Errors.
 > * **Comprehensive Viva Bank:** Unit-by-unit spoken viva answers crafted for university examiners and production engineering interviews.
-> * **Raw Classroom Code & CMD Logs:** Browse 17 hands-on PySpark ML, Scala, GraphX, and Spark SQL execution transcripts in **[Codes_myCMD](./Codes_myCMD/README.md)**.
+> * **Raw Classroom Code & CMD Logs:** Browse 18 hands-on PySpark ML, Scala, GraphX, Spark SQL, and Kafka execution transcripts in **[Codes_myCMD](./Codes_myCMD/README.md)**.
 
 <br>
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:FF416C,100:FF4B2B&height=2" width="100%"/>
@@ -211,7 +211,7 @@ Here is the arsenal of technologies we leverage to process big data at scale:
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **Complete Practical Guide and Viva Bank (Recommended)** | [Read Manual](./INT315_Complete_Practicals_and_Viva_Master.md) |
-| 💻 **CMD** | **Classroom PySpark, Scala, GraphX & Spark SQL CMD Logs (17 Files)** | [Browse Codes_myCMD](./Codes_myCMD/README.md) |
+| 💻 **CMD** | **Classroom PySpark, Scala, GraphX, Spark SQL & Kafka Logs (18 Files)** | [Browse Codes_myCMD](./Codes_myCMD/README.md) |
 
 <br>
 
