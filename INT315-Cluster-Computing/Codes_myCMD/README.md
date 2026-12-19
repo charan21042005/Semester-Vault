@@ -8,7 +8,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Course-INT315-FF416C?style=for-the-badge&logo=apachespark&logoColor=white" alt="Course" />
   <img src="https://img.shields.io/badge/Format-Raw_Code_%26_CMD_Logs-FF4B2B?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Format" />
-  <img src="https://img.shields.io/badge/Total_Files-17-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
+  <img src="https://img.shields.io/badge/Total_Files-18-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
 </div>
 
 <br>
@@ -45,7 +45,7 @@ This directory preserves raw **PySpark ML scripts, Scala syntax references, and 
 </details>
 
 <details open>
-<summary><b>⚡ Section B: Scala, GraphX & Spark SQL Interactive Shell Logs (Files 10 – 17)</b></summary>
+<summary><b>⚡ Section B: Scala, GraphX, Spark SQL & Kafka Interactive Logs (Files 10 – 18)</b></summary>
 <br>
 
 | # | Topic | Environment / Focus | File Link |
@@ -58,6 +58,7 @@ This directory preserves raw **PySpark ML scripts, Scala syntax references, and 
 | **15** | **Spark SQL — Aggregations** | `spark-shell` Grouping, `agg()`, and Summary Functions | [View Log](./15.Aggregations.txt) |
 | **16** | **Spark SQL — Wildcards** | `spark-shell` Pattern Matching & `LIKE` / Wildcard Queries | [View Log](./16.WildCarts.txt) |
 | **17** | **Spark SQL — Final Comprehensive Lab** | `spark-shell` End-to-End RDD-to-DataFrame & SQL Queries | [View Log](./17.SparkSQLFinal.txt) |
+| **18** | **Apache Kafka — Setup & Producer** | ZooKeeper, Kafka Broker, Topics CLI & JSON Console Producer | [View Commands](./18.Kafka.txt) |
 
 </details>
 
