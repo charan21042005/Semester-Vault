@@ -58,7 +58,7 @@ This directory preserves raw **PySpark ML scripts, Scala syntax references, and 
 | **15** | **Spark SQL — Aggregations** | `spark-shell` Grouping, `agg()`, and Summary Functions | [View Log](./15.Aggregations.txt) |
 | **16** | **Spark SQL — Wildcards** | `spark-shell` Pattern Matching & `LIKE` / Wildcard Queries | [View Log](./16.WildCarts.txt) |
 | **17** | **Spark SQL — Final Comprehensive Lab** | `spark-shell` End-to-End RDD-to-DataFrame & SQL Queries | [View Log](./17.SparkSQLFinal.txt) |
-| **18** | **Apache Kafka — Setup & Producer** | ZooKeeper, Kafka Broker, Topics CLI & JSON Console Producer | [View Commands](./18.Kafka.txt) |
+| **18** | **Apache Kafka & Spark Streaming** | ZooKeeper, Broker, Consumer & Spark Streaming Integration | [View Commands](./18.Kafka.txt) |
 
 </details>
 
