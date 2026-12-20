@@ -62,13 +62,30 @@ This directory contains dedicated, end-to-end **lab manuals, automation scripts,
 
 </details>
 
+<details open>
+<summary><b>🏗️ Practical 3 (P03): AWS CloudFormation Stacks, Change Sets, Rollback & vs. Terraform</b></summary>
+<br>
+
+* **Objective:** Design and deploy AWS CloudFormation templates (`01-base.yaml`), validate and execute stack updates via Change Sets (`02-update.yaml`), trigger and observe automatic rollback (`03-bad-update.yaml`), run drift detection, and compare equivalent CloudFormation vs. Terraform IaC implementations.
+* **Linked Unit:** Unit II — Infrastructure as Code (IaC).
+* **Included Workflows:** Console + AWS CLI stack deployment, Change Sets preview, drift detection, and side-by-side HCL templates.
+
+<br>
+
+**📖 Practical 3 Study Materials & Artifacts:**
+| Type | File Name | Action |
+| :---: | :--- | :---: |
+| 🌟 **MD** | **P03: CloudFormation Stacks, Updates, Rollback & vs. Terraform Manual (Recommended)** | [Read Manual](./P03/P03_CloudFormation_Stacks_Updates_Rollback_vs_Terraform.md) |
+
+</details>
+
 <details>
-<summary><b>🚀 Upcoming Practicals (P03 – P11)</b></summary>
+<summary><b>🚀 Upcoming Practicals (P04 – P11)</b></summary>
 <br>
 
 | Practical | Focus Area | Status |
 | :---: | :--- | :---: |
-| **P03 – P11** | CloudFormation, Docker, Terraform, Jenkins CI/CD, DevSecOps, Prometheus, Grafana, AWS Lambda, and Cost Optimization | *In Progress* |
+| **P04 – P11** | Docker, Terraform, Jenkins CI/CD, DevSecOps, Prometheus, Grafana, AWS Lambda, and Cost Optimization | *In Progress* |
 
 </details>
 
