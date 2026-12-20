@@ -79,3 +79,268 @@ And another:
 {"Name":"Arun","Age":"28","Gender":"Male"}
 
 
+
+Step 5 – Start the Kafka Consumer (Terminal 4)
+Open a fourth Command Prompt.
+
+Execute:
+
+kafka-console-consumer.bat --topic test --bootstrap-server localhost:9092 --from-beginning
+
+
+Expected output:
+{"Name":"John","Age":"31","Gender":"Male"}
+{"Name":"Priya","Age":"25","Gender":"Female"}
+{"Name":"Arun","Age":"28","Gender":"Male"}
+
+
+
+
+
+4. Connect Spark Shell to Kafka (Terminal 5)
+Now comes the most important part: connecting Spark to Kafka.
+
+Open a fifth Command Prompt.
+
+First, check your Spark version and Scala binary version:
+spark-shell --version
+
+
+Important: Load the Kafka connector
+Spark requires a compatible Kafka connector to read Kafka data.
+
+For example, if your Spark installation reports:
+Spark version 3.5.9
+Scala version 2.12.x
+
+
+Start Spark Shell using:
+spark-shell --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9
+
+
+This downloads and loads the required Kafka connector.
+
+If your Spark or Scala versions are different, change the connector coordinates to match them:
+org.apache.spark:spark-sql-kafka-0-10_<Scala binary version>:<Spark version>
+
+
+For example, the _2.12 part refers to Scala 2.12.
+
+Internet access may be needed the first time to download the connector. If your environment already has the matching connector configured, you can start Spark Shell normally.
+
+Wait until you see the Spark Shell prompt:
+scala>
+
+
+
+
+
+
+
+
+
+mew cmd
+
+Now, in the Windows Command Prompt, enter this complete command:
+spark-shell --packages org.apache.spark:spark-sql-kafka-0-10_2.13:3.5.9
+
+
+
+
+Step 4 – Test the Kafka connection
+At the scala> prompt, enter:
+val kafkaDF = spark.readStream
+  .format("kafka")
+  .option("kafka.bootstrap.servers", "localhost:9092")
+  .option("subscribe", "test")
+  .option("startingOffsets", "earliest")
+  .load()
+
+
+If the connector loaded correctly, this should create the streaming DataFrame without a missing Kafka data source error.
+
+Next:
+kafkaDF.printSchema()
+
+
+Expected schema includes:
+root
+ |-- key: binary
+ |-- value: binary
+ |-- topic: string
+ |-- partition: integer
+ |-- offset: long
+ |-- timestamp: timestamp
+ |-- timestampType: integer
+
+
+Step 5 – Continue the practical
+Now enter:
+import org.apache.spark.sql.functions._
+
+val stringDF = kafkaDF.selectExpr(
+  "CAST(value AS STRING) AS json_data"
+)
+
+
+Parse the JSON:
+val personSchema = """
+  Name STRING,
+  Age STRING,
+  Gender STRING
+"""
+
+val parsedDF = stringDF.select(
+  from_json(col("json_data"), personSchema).as("person")
+)
+
+
+Extract the columns:
+val finalDF = parsedDF.select(
+  col("person.Name").as("Name"),
+  col("person.Age").cast("integer").as("Age"),
+  col("person.Gender").as("Gender")
+)
+
+
+Start the streaming output:
+val query = finalDF.writeStream
+  .format("console")
+  .outputMode("append")
+  .option("truncate", false)
+  .start()
+
+
+You should now see the JSON messages from your Kafka test topic displayed as structured columns.
+
+
+
+
+
+
+Step 1 – Understand and fix your error
+You entered the commands one line at a time:
+val kafkaDF = spark.readStream
+.format("kafka")
+.option("kafka.bootstrap.servers", "localhost:9092")
+.option("subscribe", "test")
+.option("startingOffsets", "earliest")
+.load()
+
+
+Because you entered each line separately, Spark Shell treated them as separate commands.
+
+As a result:
+- kafkaDF became a DataStreamReader.
+- res4 became the actual DataFrame after .load().
+That's why kafkaDF.printSchema() failed.
+
+Good news: Your Kafka connection was successfully created. We can reuse res4.
+Step 2 – Get the actual DataFrame
+At your current scala> prompt, enter:
+val kafkaStreamDF = res4
+
+
+Now execute:
+kafkaStreamDF.printSchema()
+
+
+Expected output:
+root
+ |-- key: binary
+ |-- value: binary
+ |-- topic: string
+ |-- partition: integer
+ |-- offset: long
+ |-- timestamp: timestamp
+ |-- timestampType: integer
+
+
+Step 3 – Convert Kafka messages into readable strings
+Enter:
+import org.apache.spark.sql.functions._
+
+
+Then:
+val stringDF = kafkaStreamDF.selectExpr("CAST(value AS STRING) AS json_data")
+
+
+This converts the binary Kafka message into readable JSON text.
+Step 4 – Define the JSON schema
+Enter:
+val personSchema = "Name STRING, Age STRING, Gender STRING"
+
+
+Now parse the JSON:
+val parsedDF = stringDF.select(from_json(col("json_data"), personSchema).as("person"))
+
+
+Step 5 – Extract Name, Age and Gender
+Enter:
+val finalDF = parsedDF.select(col("person.Name").as("Name"), col("person.Age").cast("integer").as("Age"), col("person.Gender").as("Gender"))
+
+
+We have now converted the JSON messages into three structured columns.
+Step 6 – Display the streaming output
+Enter this complete command on one line:
+val query = finalDF.writeStream.format("console").outputMode("append").option("truncate", false).start()
+
+
+Streaming started
+Expected output, based on your earlier producer messages:
++-----+---+------+
+|Name |Age|Gender|
++-----+---+------+
+|John |31 |Male  |
+|Priya|25 |Female|
+|Arun |28 |Male  |
++-----+---+------+
+
+
+The exact records depend on what you previously sent to Kafka.
+Step 7 – Test live data
+Go to Terminal 3, where your Kafka producer is running.
+
+Enter:
+{"Name":"Meena","Age":"22","Gender":"Female"}
+
+
+Press Enter.
+
+Return to Terminal 5 – Spark Shell.
+
+You should see Meena's record appear in the streaming output.
+
+That confirms the complete Kafka-to-Spark integration!
+Step 8 – Stop the practical
+In Terminal 5, execute:
+query.stop()
+
+
+Then check:
+query.isActive
+
+
+Expected:
+false
+
+
+You can now stop the other terminals using Ctrl + C:
+1. Terminal 3 – Producer.
+2. Terminal 4 – Consumer.
+3. Terminal 2 – Kafka Broker.
+4. Terminal 1 – ZooKeeper.
+Your practical progress
+
+- [x] Kafka and ZooKeeper started (assuming both remain running).
+- [x] Topic test created.
+- [x] Producer and consumer commands established.
+- [x] Spark Kafka connector downloaded successfully.
+- [x] Kafka streaming DataFrame created.
+- [ ] JSON converted into structured columns.
+- [ ] Streaming output displayed.
+- [ ] Practical stopped safely.
+
+One small tip: For the remaining commands, I've kept each Scala statement on a single line. This avoids the separate-command issue you encountered in Spark Shell.
+
+Once the output appears, Unit V – Part 4 is practically complete, and we can move to Part 5: Producer and Consumer Messaging Model.
