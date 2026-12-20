@@ -207,6 +207,7 @@ Here is the tech stack we use to build intelligent data pipelines:
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **Complete Practical Manual + Viva & Interview Guide (Recommended)** | [Read Manual](./CSE494_Complete_Practical_Manual_Viva_Interview.md) |
+| 💻 **CMD** | **Classroom mongosh, Aggregation, Mongoose & PyMongo CMD Logs** | [Browse Codes_myCMD](./Codes_myCMD/README.md) |
 | 📘 DOCX | **CSE494 Complete Course Companion** | [View File](./7.CSE494_Complete_Course_Companion.docx) |
 
 <br>
