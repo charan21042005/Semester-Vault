@@ -58,6 +58,7 @@ This directory contains dedicated, end-to-end **lab manuals, automation scripts,
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **P02: IAM Users, Groups, Roles, MFA & RBAC Manual (Recommended)** | [Read Manual](./P02/P02_IAM_Users_Groups_Roles_MFA_RBAC.md) |
+| 📦 **ZIP** | **P02 IAM Policies, CLI Scripts & Policy Simulator Archive** | [Download ZIP](./P02/P02_code.zip) |
 
 </details>
 
