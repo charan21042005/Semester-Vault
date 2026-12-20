@@ -243,6 +243,7 @@ Through this course, students will systematically build mastery across the follo
 | **📁 Hub** | **INT378 Practicals Directory (All Labs)** | [Open Practicals Hub](./Practicals/README.md) |
 | 🌟 **P01** | **EC2 Instance, VPC Networking, Security Groups & Web Server** | [Read Manual](./Practicals/P01/P01_EC2_VPC_SecurityGroup_WebServer.md) · [Code ZIP](./Practicals/P01/P01_code.zip) |
 | 🌟 **P02** | **IAM Users, Groups, Roles, Custom Policies, MFA & RBAC** | [Read Manual](./Practicals/P02/P02_IAM_Users_Groups_Roles_MFA_RBAC.md) · [Code ZIP](./Practicals/P02/P02_code.zip) |
+| 🌟 **P03** | **AWS CloudFormation Stacks, Change Sets, Rollback & vs. Terraform** | [Read Manual](./Practicals/P03/P03_CloudFormation_Stacks_Updates_Rollback_vs_Terraform.md) |
 
 <br>
 
