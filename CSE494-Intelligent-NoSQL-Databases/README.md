@@ -30,6 +30,7 @@ We are leaving ACID-constrained RDBMS in the rearview mirror and plunging into *
 > * **10 Core Practicals + Bonus Labs:** Environment setup, SQL vs NoSQL, CRUD, BSON, schema design & validation, indexing with `explain()`, aggregation pipelines, Node.js/Mongoose, PyMongo, AI analytics, and mini-project.
 > * **3-Layer Framework:** **Do It** (exact commands & outputs) → **Understand** (architectural concepts & diagrams) → **Defend It** (viva defense & interview scenarios).
 > * **Master Question Bank:** 60+ viva questions with high-scoring answers across Units I–VI plus an industry interview round.
+> * **Raw Classroom Code & CMD Logs:** Browse hands-on `mongosh` queries, aggregation pipelines, Mongoose, and PyMongo execution transcripts in **[Codes_myCMD](./Codes_myCMD/README.md)**.
 
 <br>
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:b224ef,100:7579ff&height=2" width="100%"/>
