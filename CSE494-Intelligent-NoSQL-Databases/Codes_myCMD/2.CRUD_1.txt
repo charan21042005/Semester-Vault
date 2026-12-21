@@ -1,0 +1,143 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b2802dbda8966e746ac74e9
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-19T17:34:56.487+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use CollegeDB
+switched to db CollegeDB
+CollegeDB> db.students.insertOne({
+|     name: "Rahul",
+|     age: 21,
+|     branch: "CSE"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2802eeda8966e746ac74ea')
+}
+CollegeDB> show dbs
+CollegeDB    8.00 KiB
+admin       40.00 KiB
+config      96.00 KiB
+local      116.00 KiB
+CollegeDB>
+
+CollegeDB> db
+CollegeDB
+CollegeDB> db.createCollection("students")
+{ ok: 1 }
+CollegeDB> db.teachers.insertOne({
+|     name: "Amit",
+|     subject: "DBMS"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2803ddda8966e746ac74eb')
+}
+CollegeDB> db.createCollection("employees", {
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|             required: ["name", "age"],
+|             properties: {
+|                 name: {
+|                     bsonType: "string"
+|                 },
+|                 age: {
+|                     bsonType: "int",
+|                     minimum: 18
+|                 }
+|             }
+|         }
+|     }
+| })
+{ ok: 1 }
+CollegeDB> show collections
+employees
+students
+teachers
+CollegeDB> db.students.drop()
+true
+CollegeDB> use CollegeDB
+|
+| db.dropDatabase()
+already on db CollegeDB
+CollegeDB> db.dropDatabase()
+{ ok: 1, dropped: 'CollegeDB' }
+CollegeDB> db.students.renameCollection("student_records")
+MongoServerError[NamespaceNotFound]: Database CollegeDB does not exist or is drop pending
+CollegeDB> use CollegeDB
+already on db CollegeDB
+CollegeDB> db.createCollection("students")
+{ ok: 1 }
+CollegeDB> db.students.insertMany([
+|     {
+|         name: "Rahul",
+|         age: 21,
+|         branch: "CSE"
+|     },
+|     {
+|         name: "Priya",
+|         age: 20,
+|         branch: "IT"
+|     },
+|     {
+|         name: "Aman",
+|         age: 22,
+|         branch: "CSE"
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2805aada8966e746ac74ec'),
+    '1': ObjectId('6b2805aada8966e746ac74ed'),
+    '2': ObjectId('6b2805aada8966e746ac74ee')
+  }
+}
+CollegeDB> show dbs
+CollegeDB   40.00 KiB
+admin       40.00 KiB
+config     108.00 KiB
+local      116.00 KiB
+CollegeDB> show collections
+students
+CollegeDB> db.students.find()
+[
+  {
+    _id: ObjectId('6b2805aada8966e746ac74ec'),
+    name: 'Rahul',
+    age: 21,
+    branch: 'CSE'
+  },
+  {
+    _id: ObjectId('6b2805aada8966e746ac74ed'),
+    name: 'Priya',
+    age: 20,
+    branch: 'IT'
+  },
+  {
+    _id: ObjectId('6b2805aada8966e746ac74ee'),
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE'
+  }
+]
+CollegeDB> db.students.renameCollection("student_records")
+{ ok: 1 }
+CollegeDB> db.student_records.drop()
+true
+CollegeDB> db.dropDatabase()
+{ ok: 1, dropped: 'CollegeDB' }
+CollegeDB>
