@@ -8,7 +8,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Course-CSE494-b224ef?style=for-the-badge&logo=mongodb&logoColor=white" alt="Course" />
   <img src="https://img.shields.io/badge/Format-Raw_Code_%26_CMD_Logs-7579ff?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Format" />
-  <img src="https://img.shields.io/badge/Total_Files-12-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
+  <img src="https://img.shields.io/badge/Total_Files-16-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
 </div>
 
 <br>
@@ -53,6 +53,19 @@ This directory preserves raw **MongoDB shell (`mongosh`) queries, indexing & `ex
 | **10** | **Python & PyMongo CRUD** | `MongoClient`, `ping` Check & Python Database Operations | [View Code](./10.PyMongo.txt) |
 | **11** | **AI Analytics: Linear Regression** | PyMongo + `pandas` + `scikit-learn` (`LinearRegression`, MSE, $R^2$) | [View Code](./11.LinearRegression.txt) |
 | **12** | **AI Analytics: Logistic Regression** | PyMongo + `pandas` + `scikit-learn` (`LogisticRegression`, Accuracy) | [View Code](./12.LogisticRegression.txt) |
+
+</details>
+
+<details open>
+<summary><b>⚡ Section C: Quick-Reference Command & Code Cheat Sheets (Files 13 – 16)</b></summary>
+<br>
+
+| # | Topic | Coverage / Focus | File Link |
+| :---: | :--- | :--- | :---: |
+| **13** | **MongoDB Shell Essentials Cheat Sheet** | Databases, Collections & Core `mongosh` Commands | [View Sheet](./13.cheatsheet.txt) |
+| **14** | **Schema Design & Data Validation Cheat Sheet** | Unit III Schema-less Models, Relationships & Validation Commands | [View Sheet](./14.cheetsheet2Validatiojn.txt) |
+| **15** | **Indexing & Aggregation Cheat Sheet** | Unit IV Indexes, Queries & Pipeline Reference | [View Sheet](./15.Aggregation_Cheetsheet.txt) |
+| **16** | **Mongoose & PyMongo Complete Reference** | Unit V Integration, CRUD, Linear & Logistic Regression Code | [View Sheet](./16.Mongoose_PyMongo_Cheetsheet.txt) |
 
 </details>
 
