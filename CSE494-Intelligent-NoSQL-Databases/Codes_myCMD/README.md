@@ -8,7 +8,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Course-CSE494-b224ef?style=for-the-badge&logo=mongodb&logoColor=white" alt="Course" />
   <img src="https://img.shields.io/badge/Format-Raw_Code_%26_CMD_Logs-7579ff?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Format" />
-  <img src="https://img.shields.io/badge/Status-Ready_for_Labs-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Status" />
+  <img src="https://img.shields.io/badge/Total_Files-6-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
 </div>
 
 <br>
@@ -27,12 +27,17 @@ This directory preserves raw **MongoDB shell (`mongosh`) queries, indexing & `ex
 ## 📂 Indexed Code & CMD Transcripts
 
 <details open>
-<summary><b>🗄️ Section A: MongoDB Shell (mongosh), Schema Modeling & Aggregation Scripts</b></summary>
+<summary><b>🗄️ Section A: MongoDB Shell (mongosh), Schema Modeling & Aggregation Scripts (Files 1 – 6)</b></summary>
 <br>
 
 | # | Topic | Key Components | File Link |
 | :---: | :--- | :--- | :---: |
-| 🚀 | *Upcoming* | *Raw `mongosh` CRUD, BSON, indexing, and aggregation `.txt` logs will be indexed here* | *Ready* |
+| **1** | **MongoDB Basics & Databases** | `mongosh`, `use CollegeDB`, Database & Collection Setup | [View Log](./1.Basic.txt) |
+| **2** | **CRUD Operations (Part 1)** | `CollegeDB`, `db.students.insertOne()`, Queries & Updates | [View Log](./2.CRUD_1.txt) |
+| **3** | **Data Modeling & Relationships** | `CollegeDB`, Embedded vs Referenced Documents & Schemas | [View Log](./3.Data_Modeling.txt) |
+| **4** | **Indexes & Performance** | `IndexDB`, Single/Compound Indexes, `createIndex` & `explain()` | [View Log](./4.Indexes.txt) |
+| **5** | **Summary & Aggregation Practice** | `LibraryDB`, Combined Querying, Filtering & Aggregation Logs | [View Log](./5.Summary.txt) |
+| **6** | **Schema & Data Validation** | `ShopDB`, `$jsonSchema` Validators, Constraints & Enforcement | [View Log](./6.DataValidation.txt) |
 
 </details>
 
