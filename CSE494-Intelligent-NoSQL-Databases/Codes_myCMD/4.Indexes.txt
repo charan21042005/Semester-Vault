@@ -1,0 +1,494 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b2811906b8f9314ec20f761
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-19T17:34:56.487+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use IndexDB
+switched to db IndexDB
+IndexDB> db.createCollection("employees")
+{ ok: 1 }
+IndexDB> db.employees.insertMany([
+|     {
+|         name: "Rahul",
+|         age: 21,
+|         department: "IT",
+|         salary: 30000
+|     },
+|     {
+|         name: "Priya",
+|         age: 22,
+|         department: "HR",
+|         salary: 35000
+|     },
+|     {
+|         name: "Aman",
+|         age: 23,
+|         department: "IT",
+|         salary: 40000
+|     },
+|     {
+|         name: "Neha",
+|         age: 24,
+|         department: "Finance",
+|         salary: 45000
+|     },
+|     {
+|         name: "Karan",
+|         age: 25,
+|         department: "IT",
+|         salary: 50000
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2811b46b8f9314ec20f762'),
+    '1': ObjectId('6b2811b46b8f9314ec20f763'),
+    '2': ObjectId('6b2811b46b8f9314ec20f764'),
+    '3': ObjectId('6b2811b46b8f9314ec20f765'),
+    '4': ObjectId('6b2811b46b8f9314ec20f766')
+  }
+}
+IndexDB> db.employees.find()
+[
+  {
+    _id: ObjectId('6b2811b46b8f9314ec20f762'),
+    name: 'Rahul',
+    age: 21,
+    department: 'IT',
+    salary: 30000
+  },
+  {
+    _id: ObjectId('6b2811b46b8f9314ec20f763'),
+    name: 'Priya',
+    age: 22,
+    department: 'HR',
+    salary: 35000
+  },
+  {
+    _id: ObjectId('6b2811b46b8f9314ec20f764'),
+    name: 'Aman',
+    age: 23,
+    department: 'IT',
+    salary: 40000
+  },
+  {
+    _id: ObjectId('6b2811b46b8f9314ec20f765'),
+    name: 'Neha',
+    age: 24,
+    department: 'Finance',
+    salary: 45000
+  },
+  {
+    _id: ObjectId('6b2811b46b8f9314ec20f766'),
+    name: 'Karan',
+    age: 25,
+    department: 'IT',
+    salary: 50000
+  }
+]
+IndexDB> db.employees.find({
+|     department: "IT"
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'IndexDB.employees',
+    parsedQuery: { department: { '$eq': 'IT' } },
+    indexFilterSet: false,
+    queryHash: 'EB9C5E66',
+    planCacheShapeHash: 'EB9C5E66',
+    planCacheKey: 'BF9F2F91',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: { department: { '$eq': 'IT' } },
+      nss: 'IndexDB.employees',
+      direction: 'forward'
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 3,
+    executionTimeMillis: 8,
+    totalKeysExamined: 0,
+    totalDocsExamined: 5,
+    executionStages: {
+      isCached: false,
+      stage: 'COLLSCAN',
+      filter: { department: { '$eq': 'IT' } },
+      nReturned: 3,
+      executionTimeMillisEstimate: 0,
+      works: 6,
+      advanced: 3,
+      needTime: 2,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      nss: 'IndexDB.employees',
+      direction: 'forward',
+      docsExamined: 5
+    }
+  },
+  queryShapeHash: 'CDEFBC90AA6BF4E7502314E84AD9B45EBC0F2F27DD4CF5EA9DEC7704716AF6E6',
+  command: { find: 'employees', filter: { department: 'IT' }, '$db': 'IndexDB' },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+IndexDB> executionStats.totalDocsExamined
+ReferenceError: executionStats is not defined
+IndexDB> db.employees.createIndex({
+|     department: 1
+| })
+department_1
+IndexDB> db.employees.find({
+|     department: "IT"
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'IndexDB.employees',
+    parsedQuery: { department: { '$eq': 'IT' } },
+    indexFilterSet: false,
+    queryHash: 'EB9C5E66',
+    planCacheShapeHash: 'EB9C5E66',
+    planCacheKey: '3847D2F7',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'IndexDB.employees',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'IndexDB.employees',
+        keyPattern: { department: 1 },
+        indexName: 'department_1',
+        isMultiKey: false,
+        multiKeyPaths: { department: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { department: [ '["IT", "IT"]' ] }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 3,
+    executionTimeMillis: 2,
+    totalKeysExamined: 3,
+    totalDocsExamined: 3,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 3,
+      executionTimeMillisEstimate: 0,
+      works: 4,
+      advanced: 3,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      nss: 'IndexDB.employees',
+      docsExamined: 3,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 3,
+        executionTimeMillisEstimate: 0,
+        works: 4,
+        advanced: 3,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        nss: 'IndexDB.employees',
+        keyPattern: { department: 1 },
+        indexName: 'department_1',
+        isMultiKey: false,
+        multiKeyPaths: { department: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { department: [ '["IT", "IT"]' ] },
+        keysExamined: 3,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: 'CDEFBC90AA6BF4E7502314E84AD9B45EBC0F2F27DD4CF5EA9DEC7704716AF6E6',
+  command: { find: 'employees', filter: { department: 'IT' }, '$db': 'IndexDB' },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+IndexDB> db.employees.createIndex({
+|     department: 1,
+|     age: 1
+| })
+department_1_age_1
+IndexDB> db.employees.find({
+|     department: "IT",
+|     age: 23
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'IndexDB.employees',
+    parsedQuery: {
+      '$and': [ { age: { '$eq': 23 } }, { department: { '$eq': 'IT' } } ]
+    },
+    indexFilterSet: false,
+    queryHash: '2CC4FB76',
+    planCacheShapeHash: '2CC4FB76',
+    planCacheKey: '43FE70D2',
+    optimizationTimeMillis: 16,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'IndexDB.employees',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'IndexDB.employees',
+        keyPattern: { department: 1, age: 1 },
+        indexName: 'department_1_age_1',
+        isMultiKey: false,
+        multiKeyPaths: { department: [], age: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { department: [ '["IT", "IT"]' ], age: [ '[23, 23]' ] }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'FETCH',
+        filter: { age: { '$eq': 23 } },
+        nss: 'IndexDB.employees',
+        inputStage: {
+          stage: 'IXSCAN',
+          nss: 'IndexDB.employees',
+          keyPattern: { department: 1 },
+          indexName: 'department_1',
+          isMultiKey: false,
+          multiKeyPaths: { department: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: { department: [ '["IT", "IT"]' ] }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 16,
+    totalKeysExamined: 1,
+    totalDocsExamined: 1,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 1,
+      executionTimeMillisEstimate: 10,
+      works: 3,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      nss: 'IndexDB.employees',
+      docsExamined: 1,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 1,
+        executionTimeMillisEstimate: 10,
+        works: 2,
+        advanced: 1,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        nss: 'IndexDB.employees',
+        keyPattern: { department: 1, age: 1 },
+        indexName: 'department_1_age_1',
+        isMultiKey: false,
+        multiKeyPaths: { department: [], age: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { department: [ '["IT", "IT"]' ], age: [ '[23, 23]' ] },
+        keysExamined: 1,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: '0E9414F15F0BB1FA82877410B6690DE0C1BFA7ADEEDA96EEBB9EBB7487911A91',
+  command: {
+    find: 'employees',
+    filter: { department: 'IT', age: 23 },
+    '$db': 'IndexDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+IndexDB> db.createCollection("jobDescriptions")
+{ ok: 1 }
+IndexDB> db.jobDescriptions.insertMany([
+|     {
+|         title: "Developer",
+|         description: "MongoDB and Node.js developer"
+|     },
+|     {
+|         title: "Data Analyst",
+|         description: "Python and data analytics"
+|     },
+|     {
+|         title: "Database Engineer",
+|         description: "MongoDB database administration"
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b28120e6b8f9314ec20f767'),
+    '1': ObjectId('6b28120e6b8f9314ec20f768'),
+    '2': ObjectId('6b28120e6b8f9314ec20f769')
+  }
+}
+IndexDB> db.jobDescriptions.createIndex({
+|     description: "text"
+| })
+description_text
+IndexDB> db.jobDescriptions.find({
+|     $text: {
+|         $search: "MongoDB"
+|     }
+| })
+[
+  {
+    _id: ObjectId('6b28120e6b8f9314ec20f769'),
+    title: 'Database Engineer',
+    description: 'MongoDB database administration'
+  },
+  {
+    _id: ObjectId('6b28120e6b8f9314ec20f767'),
+    title: 'Developer',
+    description: 'MongoDB and Node.js developer'
+  }
+]
+IndexDB> db.employees.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { department: 1 }, name: 'department_1' },
+  { v: 2, key: { department: 1, age: 1 }, name: 'department_1_age_1' }
+]
+IndexDB> db.employees.dropIndex("department_1")
+{ nIndexesWas: 3, ok: 1 }
+IndexDB> db.employees.dropIndexes()
+{
+  nIndexesWas: 2,
+  msg: 'non-_id indexes dropped for collection',
+  ok: 1
+}
+IndexDB>
