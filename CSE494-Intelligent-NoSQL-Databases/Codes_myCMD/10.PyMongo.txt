@@ -1,0 +1,267 @@
+
+from pymongo import MongoClient
+
+try:
+    # 1. Connect to MongoDB
+    client = MongoClient("mongodb://localhost:27017/")
+
+    client.admin.command("ping")
+    print("MongoDB connected successfully")
+
+    # 2. Select database and collection
+    db = client["CollegeDB"]
+    students = db["students"]
+
+    # 3. CREATE - Insert one student
+    student = {
+        "name": "Rahul",
+        "age": 21,
+        "branch": "CSE",
+        "email": "rahul@gmail.com"
+    }
+
+    result = students.insert_one(student)
+    print("Inserted ID:", result.inserted_id)
+
+    # 4. CREATE - Insert multiple students
+    student_list = [
+        {
+            "name": "Priya",
+            "age": 22,
+            "branch": "IT",
+            "email": "priya@gmail.com"
+        },
+        {
+            "name": "Aman",
+            "age": 20,
+            "branch": "CSE",
+            "email": "aman@gmail.com"
+        }
+    ]
+
+    result = students.insert_many(student_list)
+    print("Multiple students inserted:", result.inserted_ids)
+
+    # 5. READ - Display all students
+    print("\nAll Students:")
+
+    for student in students.find():
+        print(student)
+
+    # 6. READ - Find one student
+    student = students.find_one({"name": "Rahul"})
+    print("\nFound Student:", student)
+
+    # 7. UPDATE - Change Rahul's branch
+    result = students.update_one(
+        {"name": "Rahul"},
+        {"$set": {"branch": "AIML"}}
+    )
+
+    print("\nModified records:", result.modified_count)
+
+    # 8. DELETE - Delete one student
+    result = students.delete_one({"name": "Aman"})
+
+    print("Deleted records:", result.deleted_count)
+
+    # 9. Display remaining records
+    print("\nRemaining Students:")
+
+    for student in students.find():
+        print(student)
+
+except Exception as e:
+    print("Error:", e)
+
+finally:
+    # 10. Close connection
+    if "client" in locals():
+        client.close()
+        print("MongoDB connection closed")
+
+
+
+
+
+
+
+----------------------------------
+
+
+
+
+from pymongo import MongoClient
+
+
+client = MongoClient("mongodb://localhost:27017/")
+
+db = client["CollegeDB"]
+
+students = db["students"]
+
+
+CRUD
+
+
+student = {
+    "name": "Rahul",
+    "age": 21,
+    "branch": "CSE",
+    "email": "rahul@gmail.com"
+}
+
+result = students.insert_one(student)
+
+print("Student inserted successfully")
+print("Inserted ID:", result.inserted_id)
+
+
+
+
+
+student_list = [
+
+    {
+        "name": "Priya",
+        "age": 22,
+        "branch": "IT",
+        "email": "priya@gmail.com"
+    },
+
+    {
+        "name": "Aman",
+        "age": 20,
+        "branch": "CSE",
+        "email": "aman@gmail.com"
+    },
+
+    {
+        "name": "Neha",
+        "age": 21,
+        "branch": "AIML",
+        "email": "neha@gmail.com"
+    }
+
+]
+
+result = students.insert_many(student_list)
+
+print("Multiple students inserted")
+print("Inserted IDs:", result.inserted_ids)
+
+
+
+
+
+
+READ
+
+
+for student in students.find():
+    print(student)
+
+
+student = students.find_one({
+    "name": "Rahul"
+})
+
+print(student)
+
+for student in students.find({
+    "branch": "CSE"
+}):
+
+    print(student)
+
+db.students.find({ branch: "CSE" })
+
+
+
+for student in students.find({
+    "age": {"$gt": 20}
+}):
+
+    print(student)
+
+
+UPDATE
+
+result = students.update_one(
+
+    {"name": "Rahul"},
+
+    {"$set": {"branch": "AIML"}}
+
+)
+
+print("Matched records:", result.matched_count)
+print("Modified records:", result.modified_count)
+
+
+
+result = students.update_many(
+
+    {"branch": "CSE"},
+
+    {"$set": {"branch": "Computer Science"}}
+
+)
+
+print("Modified records:", result.modified_count)
+
+
+
+
+result = students.replace_one(
+
+    {"name": "Rahul"},
+
+    {
+        "name": "Rahul",
+        "age": 22,
+        "branch": "AIML",
+        "email": "rahul@gmail.com"
+    }
+
+)
+
+
+D
+
+
+result = students.delete_one({
+    "name": "Rahul"
+})
+
+print("Deleted records:", result.deleted_count)
+
+
+
+
+result = students.delete_many({
+    "branch": "CSE"
+})
+
+print("Deleted records:", result.deleted_count)
+
+
+
+
+result = students.delete_many({})
+
+print("All student records deleted")
+
+
+
+
+client.close()
+
+print("MongoDB connection closed")
+
+
+
+-----------------------------------------------------------------------------------------
+
+
+
