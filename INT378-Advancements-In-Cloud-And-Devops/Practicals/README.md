@@ -76,6 +76,7 @@ This directory contains dedicated, end-to-end **lab manuals, automation scripts,
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **P03: CloudFormation Stacks, Updates, Rollback & vs. Terraform Manual (Recommended)** | [Read Manual](./P03/P03_CloudFormation_Stacks_Updates_Rollback_vs_Terraform.md) |
+| 📦 **ZIP** | **P03 CloudFormation YAML Templates & Terraform HCL Archive** | [Download ZIP](./P03/P03_code.zip) |
 
 </details>
 
