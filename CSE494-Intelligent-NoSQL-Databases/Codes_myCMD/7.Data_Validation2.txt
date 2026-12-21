@@ -1,0 +1,442 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b28e35bfb21d421a7fd0a5d
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-21T12:54:28.451+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use ShopPracticeDB
+switched to db ShopPracticeDB
+ShopPracticeDB> db.createCollection("customers")
+{ ok: 1 }
+ShopPracticeDB> db.customers.insertMany([
+|     {
+|         name: "Rahul Sharma",
+|         email: "rahul@gmail.com",
+|
+|         address: {
+|             city: "Amritsar",
+|             state: "Punjab"
+|         }
+|     },
+|
+|     {
+|         name: "Priya Verma",
+|         email: "priya@gmail.com",
+|
+|         address: {
+|             city: "Ludhiana",
+|             state: "Punjab"
+|         }
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b28e376fb21d421a7fd0a5e'),
+    '1': ObjectId('6b28e376fb21d421a7fd0a5f')
+  }
+}
+ShopPracticeDB> db.customers.find()
+[
+  {
+    _id: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    name: 'Rahul Sharma',
+    email: 'rahul@gmail.com',
+    address: { city: 'Amritsar', state: 'Punjab' }
+  },
+  {
+    _id: ObjectId('6b28e376fb21d421a7fd0a5f'),
+    name: 'Priya Verma',
+    email: 'priya@gmail.com',
+    address: { city: 'Ludhiana', state: 'Punjab' }
+  }
+]
+ShopPracticeDB> db.customers.find({
+|     "address.city": "Amritsar"
+| })
+[
+  {
+    _id: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    name: 'Rahul Sharma',
+    email: 'rahul@gmail.com',
+    address: { city: 'Amritsar', state: 'Punjab' }
+  }
+]
+ShopPracticeDB> db.createCollection("products", {
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|
+|             required: [
+|                 "name",
+|                 "price",
+|                 "stock"
+|             ],
+|
+|             properties: {
+|                 name: {
+|                     bsonType: "string"
+|                 },
+|
+|                 price: {
+|                     bsonType: "number",
+|                     minimum: 1
+|                 },
+|
+|                 stock: {
+|                     bsonType: "int",
+|                     minimum: 0
+|                 },
+|
+|                 category: {
+|                     bsonType: "string"
+|                 }
+|             }
+|         }
+|     },
+|
+|     validationLevel: "strict",
+|     validationAction: "error"
+| })
+{ ok: 1 }
+ShopPracticeDB> db.products.insertMany([
+|     {
+|         name: "Laptop",
+|         price: 50000,
+|         stock: NumberInt(10),
+|         category: "Electronics"
+|     },
+|
+|     {
+|         name: "Keyboard",
+|         price: 1000,
+|         stock: NumberInt(25),
+|         category: "Accessories"
+|     },
+|
+|     {
+|         name: "Mouse",
+|         price: 500,
+|         stock: NumberInt(40),
+|         category: "Accessories"
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b28e399fb21d421a7fd0a60'),
+    '1': ObjectId('6b28e399fb21d421a7fd0a61'),
+    '2': ObjectId('6b28e399fb21d421a7fd0a62')
+  }
+}
+ShopPracticeDB> db.products.find()
+[
+  {
+    _id: ObjectId('6b28e399fb21d421a7fd0a60'),
+    name: 'Laptop',
+    price: 50000,
+    stock: 10,
+    category: 'Electronics'
+  },
+  {
+    _id: ObjectId('6b28e399fb21d421a7fd0a61'),
+    name: 'Keyboard',
+    price: 1000,
+    stock: 25,
+    category: 'Accessories'
+  },
+  {
+    _id: ObjectId('6b28e399fb21d421a7fd0a62'),
+    name: 'Mouse',
+    price: 500,
+    stock: 40,
+    category: 'Accessories'
+  }
+]
+ShopPracticeDB> db.createCollection("orders")
+{ ok: 1 }
+ShopPracticeDB> const customer = db.customers.findOne({
+|     name: "Rahul Sharma"
+| })
+|
+| const laptop = db.products.findOne({
+|     name: "Laptop"
+| })
+
+ShopPracticeDB> db.orders.insertOne({
+|     customerId: customer._id,
+|
+|     orderDate: new Date(),
+|
+|     products: [
+|         {
+|             productId: laptop._id,
+|             name: laptop.name,
+|             price: laptop.price,
+|             quantity: 1
+|         }
+|     ],
+|
+|     totalAmount: 50000,
+|
+|     status: "Placed"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28e3c1fb21d421a7fd0a63')
+}
+ShopPracticeDB> db.orders.find({
+|     customerId: customer._id
+| })
+[
+  {
+    _id: ObjectId('6b28e3c1fb21d421a7fd0a63'),
+    customerId: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    orderDate: ISODate('2026-12-21T08:30:57.859Z'),
+    products: [
+      {
+        productId: ObjectId('6b28e399fb21d421a7fd0a60'),
+        name: 'Laptop',
+        price: 50000,
+        quantity: 1
+      }
+    ],
+    totalAmount: 50000,
+    status: 'Placed'
+  }
+]
+ShopPracticeDB> db.orders.aggregate([
+|     {
+|         $lookup: {
+|             from: "customers",
+|             localField: "customerId",
+|             foreignField: "_id",
+|             as: "customerDetails"
+|         }
+|     }
+| ])
+[
+  {
+    _id: ObjectId('6b28e3c1fb21d421a7fd0a63'),
+    customerId: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    orderDate: ISODate('2026-12-21T08:30:57.859Z'),
+    products: [
+      {
+        productId: ObjectId('6b28e399fb21d421a7fd0a60'),
+        name: 'Laptop',
+        price: 50000,
+        quantity: 1
+      }
+    ],
+    totalAmount: 50000,
+    status: 'Placed',
+    customerDetails: [
+      {
+        _id: ObjectId('6b28e376fb21d421a7fd0a5e'),
+        name: 'Rahul Sharma',
+        email: 'rahul@gmail.com',
+        address: { city: 'Amritsar', state: 'Punjab' }
+      }
+    ]
+  }
+]
+ShopPracticeDB> db.orders.updateOne(
+|     { customerId: customer._id },
+|     {
+|         $set: {
+|             status: "Shipped"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+ShopPracticeDB> db.orders.find({
+|     customerId: customer._id
+| })
+[
+  {
+    _id: ObjectId('6b28e3c1fb21d421a7fd0a63'),
+    customerId: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    orderDate: ISODate('2026-12-21T08:30:57.859Z'),
+    products: [
+      {
+        productId: ObjectId('6b28e399fb21d421a7fd0a60'),
+        name: 'Laptop',
+        price: 50000,
+        quantity: 1
+      }
+    ],
+    totalAmount: 50000,
+    status: 'Shipped'
+  }
+]
+ShopPracticeDB> db.orders.createIndex({
+|     customerId: 1
+| })
+customerId_1
+ShopPracticeDB> db.products.createIndex({
+|     category: 1
+| })
+category_1
+ShopPracticeDB> db.orders.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { customerId: 1 }, name: 'customerId_1' }
+]
+ShopPracticeDB> db.products.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { category: 1 }, name: 'category_1' }
+]
+ShopPracticeDB> db.products.insertOne({
+|     name: 12345,
+|     price: -100,
+|     stock: NumberInt(-5)
+| })
+Uncaught:
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: ObjectId('6b28e41bfb21d421a7fd0a64'),
+  details: {
+    operatorName: '$jsonSchema',
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: 'properties',
+        propertiesNotSatisfied: [
+          {
+            propertyName: 'name',
+            details: [
+              {
+                operatorName: 'bsonType',
+                specifiedAs: { bsonType: 'string' },
+                reason: 'type did not match',
+                consideredValue: 12345,
+                consideredType: 'int'
+              }
+            ]
+          },
+          {
+            propertyName: 'price',
+            details: [
+              {
+                operatorName: 'minimum',
+                specifiedAs: { minimum: 1 },
+                reason: 'comparison failed',
+                consideredValue: -100
+              }
+            ]
+          },
+          {
+            propertyName: 'stock',
+            details: [
+              {
+                operatorName: 'minimum',
+                specifiedAs: { minimum: 0 },
+                reason: 'comparison failed',
+                consideredValue: -5
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+ShopPracticeDB> db.products.insertOne({
+|     name: "Headphones",
+|     price: 2000,
+|     stock: NumberInt(15),
+|     category: "Accessories"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28e425fb21d421a7fd0a65')
+}
+ShopPracticeDB> show collections
+|
+customers
+orders
+products
+ShopPracticeDB> db.customers.find()
+|
+[
+  {
+    _id: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    name: 'Rahul Sharma',
+    email: 'rahul@gmail.com',
+    address: { city: 'Amritsar', state: 'Punjab' }
+  },
+  {
+    _id: ObjectId('6b28e376fb21d421a7fd0a5f'),
+    name: 'Priya Verma',
+    email: 'priya@gmail.com',
+    address: { city: 'Ludhiana', state: 'Punjab' }
+  }
+]
+ShopPracticeDB> db.products.find()
+|
+[
+  {
+    _id: ObjectId('6b28e399fb21d421a7fd0a60'),
+    name: 'Laptop',
+    price: 50000,
+    stock: 10,
+    category: 'Electronics'
+  },
+  {
+    _id: ObjectId('6b28e399fb21d421a7fd0a61'),
+    name: 'Keyboard',
+    price: 1000,
+    stock: 25,
+    category: 'Accessories'
+  },
+  {
+    _id: ObjectId('6b28e399fb21d421a7fd0a62'),
+    name: 'Mouse',
+    price: 500,
+    stock: 40,
+    category: 'Accessories'
+  },
+  {
+    _id: ObjectId('6b28e425fb21d421a7fd0a65'),
+    name: 'Headphones',
+    price: 2000,
+    stock: 15,
+    category: 'Accessories'
+  }
+]
+ShopPracticeDB> db.orders.find()
+[
+  {
+    _id: ObjectId('6b28e3c1fb21d421a7fd0a63'),
+    customerId: ObjectId('6b28e376fb21d421a7fd0a5e'),
+    orderDate: ISODate('2026-12-21T08:30:57.859Z'),
+    products: [
+      {
+        productId: ObjectId('6b28e399fb21d421a7fd0a60'),
+        name: 'Laptop',
+        price: 50000,
+        quantity: 1
+      }
+    ],
+    totalAmount: 50000,
+    status: 'Shipped'
+  }
+]
+ShopPracticeDB>
