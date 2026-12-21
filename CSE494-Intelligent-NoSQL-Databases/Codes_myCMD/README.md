@@ -8,7 +8,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Course-CSE494-b224ef?style=for-the-badge&logo=mongodb&logoColor=white" alt="Course" />
   <img src="https://img.shields.io/badge/Format-Raw_Code_%26_CMD_Logs-7579ff?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Format" />
-  <img src="https://img.shields.io/badge/Total_Files-8-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
+  <img src="https://img.shields.io/badge/Total_Files-12-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
 </div>
 
 <br>
@@ -44,12 +44,15 @@ This directory preserves raw **MongoDB shell (`mongosh`) queries, indexing & `ex
 </details>
 
 <details open>
-<summary><b>⚙️ Section B: Application Integration & AI Analytics (Node.js / Mongoose & PyMongo)</b></summary>
+<summary><b>⚙️ Section B: Application Integration & AI Analytics (Node.js / Mongoose & PyMongo) (Files 9 – 12)</b></summary>
 <br>
 
 | # | Topic | Environment / Focus | File Link |
 | :---: | :--- | :--- | :---: |
-| 🚀 | *Upcoming* | *Node.js (Mongoose ODM), Python (PyMongo), and AI pipeline code `.txt` logs will be indexed here* | *Ready* |
+| **9** | **Mongoose ODM & Schemas** | Node.js, Schema Definition, Validation Rules & Models | [View Code](./9.Mongoose.txt) |
+| **10** | **Python & PyMongo CRUD** | `MongoClient`, `ping` Check & Python Database Operations | [View Code](./10.PyMongo.txt) |
+| **11** | **AI Analytics: Linear Regression** | PyMongo + `pandas` + `scikit-learn` (`LinearRegression`, MSE, $R^2$) | [View Code](./11.LinearRegression.txt) |
+| **12** | **AI Analytics: Logistic Regression** | PyMongo + `pandas` + `scikit-learn` (`LogisticRegression`, Accuracy) | [View Code](./12.LogisticRegression.txt) |
 
 </details>
 
