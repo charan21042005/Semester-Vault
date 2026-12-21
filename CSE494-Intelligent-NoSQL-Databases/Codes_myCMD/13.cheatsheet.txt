@@ -1,0 +1,72 @@
+DATABASE
+
+show dbs
+use CollegeDB
+db
+db.dropDatabase()
+
+COLLECTION
+
+db.createCollection("students")
+show collections
+db.students.drop()
+db.students.renameCollection("learners")
+
+INSERT
+
+db.students.insertOne({name:"Aman",marks:85})
+db.students.insertMany([{name:"Riya",marks:90},{name:"Rahul",marks:75}])
+
+READ
+
+db.students.find()
+db.students.findOne({name:"Aman"})
+db.students.find({marks:{$gt:80}})
+db.students.find({marks:{$gte:70,$lte:90}})
+db.students.find({department:{$in:["CSE","IT"]}})
+db.students.find({$or:[{department:"CSE"},{marks:{$gt:90}}]})
+
+
+PROJECTION
+
+db.students.find({}, {name:1,marks:1,_id:0})
+
+SORT / LIMIT / COUNT
+
+db.students.find().sort({marks:1})
+db.students.find().sort({marks:-1})
+db.students.find().limit(5)
+db.students.find().skip(2)
+db.students.countDocuments({})
+
+UPDATE
+
+db.students.updateOne({name:"Aman"},{$set:{marks:95}})
+db.students.updateMany({department:"CSE"},{$inc:{marks:5}})
+db.students.updateOne({name:"Aman"},{$unset:{age:""}})
+db.students.updateOne({name:"Aman"},{$push:{subjects:"MongoDB"}})
+db.students.replaceOne({name:"Aman"},{name:"Aman",marks:90})
+
+DELETE
+
+db.students.deleteOne({name:"Aman"})
+db.students.deleteMany({department:"CSE"})
+db.students.deleteMany({})
+
+INDEX
+
+db.students.createIndex({name:1})
+db.students.createIndex({department:1,marks:-1})
+db.students.createIndex({email:1},{unique:true})
+db.students.getIndexes()
+db.students.dropIndex("name_1")
+db.students.dropIndexes()
+
+QUERY OPTIMIZATION
+
+db.students.find({department:"CSE"}).explain("executionStats")
+
+AGGREGATION / RELATIONSHIP
+
+db.students.aggregate([{$match:{marks:{$gt:80}}}])
+db.students.aggregate([{$lookup:{from:"courses",localField:"_id",foreignField:"studentId",as:"courses"}}])
