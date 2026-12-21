@@ -1,0 +1,634 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b280bc600960e8fb954a14b
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-19T17:34:56.487+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use CollegeDB
+switched to db CollegeDB
+CollegeDB> db
+CollegeDB
+CollegeDB> db.createCollection("students")
+{ ok: 1 }
+CollegeDB> db.createCollection("addresses")
+{ ok: 1 }
+CollegeDB> db.createCollection("courses")
+{ ok: 1 }
+CollegeDB> db.createCollection("enrollments")
+{ ok: 1 }
+CollegeDB> show collections
+addresses
+courses
+enrollments
+students
+CollegeDB> db.students.insertOne({
+|     _id: 101,
+|     name: "Rahul",
+|     age: 21,
+|     branch: "CSE",
+|
+|     address: {
+|         city: "Amritsar",
+|         state: "Punjab",
+|         pincode: 143001
+|     }
+| })
+{ acknowledged: true, insertedId: 101 }
+CollegeDB> db.students.insertOne({
+|     _id: 102,
+|     name: "Priya",
+|     age: 20,
+|     branch: "IT",
+|
+|     address: {
+|         city: "Delhi",
+|         state: "Delhi",
+|         pincode: 110001
+|     }
+| })
+{ acknowledged: true, insertedId: 102 }
+CollegeDB> db.students.find()
+[
+  {
+    _id: 101,
+    name: 'Rahul',
+    age: 21,
+    branch: 'CSE',
+    address: { city: 'Amritsar', state: 'Punjab', pincode: 143001 }
+  },
+  {
+    _id: 102,
+    name: 'Priya',
+    age: 20,
+    branch: 'IT',
+    address: { city: 'Delhi', state: 'Delhi', pincode: 110001 }
+  }
+]
+CollegeDB> db.students.findOne({
+|     name: "Rahul"
+| })
+{
+  _id: 101,
+  name: 'Rahul',
+  age: 21,
+  branch: 'CSE',
+  address: { city: 'Amritsar', state: 'Punjab', pincode: 143001 }
+}
+CollegeDB> db.students.find({
+|     "address.city": "Amritsar"
+| })
+[
+  {
+    _id: 101,
+    name: 'Rahul',
+    age: 21,
+    branch: 'CSE',
+    address: { city: 'Amritsar', state: 'Punjab', pincode: 143001 }
+  }
+]
+CollegeDB> db.students.find(
+|     {},
+|     {
+|         name: 1,
+|         "address.city": 1,
+|         _id: 0
+|     }
+| )
+[
+  { name: 'Rahul', address: { city: 'Amritsar' } },
+  { name: 'Priya', address: { city: 'Delhi' } }
+]
+CollegeDB> db.students.updateOne(
+|     { _id: 101 },
+|     {
+|         $set: {
+|             "address.city": "Chandigarh",
+|             "address.state": "Chandigarh"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.students.findOne({
+|     _id: 101
+| })
+{
+  _id: 101,
+  name: 'Rahul',
+  age: 21,
+  branch: 'CSE',
+  address: { city: 'Chandigarh', state: 'Chandigarh', pincode: 143001 }
+}
+CollegeDB> db.students.updateOne(
+|     { _id: 101 },
+|     {
+|         $push: {
+|             skills: "MongoDB"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.students.updateOne(
+|     { _id: 101 },
+|     {
+|         $push: {
+|             skills: "Python"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.students.findOne({
+|     _id: 101
+| })
+{
+  _id: 101,
+  name: 'Rahul',
+  age: 21,
+  branch: 'CSE',
+  address: { city: 'Chandigarh', state: 'Chandigarh', pincode: 143001 },
+  skills: [ 'MongoDB', 'Python' ]
+}
+CollegeDB> db.students.updateOne(
+|     { _id: 101 },
+|     {
+|         $addToSet: {
+|             skills: "Python"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+CollegeDB> db.students.updateOne(
+|     { _id: 101 },
+|     {
+|         $pull: {
+|             skills: "MongoDB"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.students.updateOne(
+|     { _id: 102 },
+|     {
+|         $unset: {
+|             address: ""
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.students.findOne({
+|     _id: 102
+| })
+{ _id: 102, name: 'Priya', age: 20, branch: 'IT' }
+CollegeDB> db.addresses.insertMany([
+|     {
+|         _id: 501,
+|         city: "Amritsar",
+|         state: "Punjab",
+|         pincode: 143001
+|     },
+|     {
+|         _id: 502,
+|         city: "Delhi",
+|         state: "Delhi",
+|         pincode: 110001
+|     },
+|     {
+|         _id: 503,
+|         city: "Chandigarh",
+|         state: "Chandigarh",
+|         pincode: 160001
+|     }
+| ])
+{ acknowledged: true, insertedIds: { '0': 501, '1': 502, '2': 503 } }
+CollegeDB> db.addresses.find()
+[
+  { _id: 501, city: 'Amritsar', state: 'Punjab', pincode: 143001 },
+  { _id: 502, city: 'Delhi', state: 'Delhi', pincode: 110001 },
+  { _id: 503, city: 'Chandigarh', state: 'Chandigarh', pincode: 160001 }
+]
+CollegeDB> db.students.insertMany([
+|     {
+|         _id: 103,
+|         name: "Aman",
+|         age: 22,
+|         branch: "CSE",
+|         addressId: 503
+|     },
+|     {
+|         _id: 104,
+|         name: "Neha",
+|         age: 21,
+|         branch: "IT",
+|         addressId: 502
+|     }
+| ])
+{ acknowledged: true, insertedIds: { '0': 103, '1': 104 } }
+CollegeDB> db.students.findOne({
+|     _id: 103
+| })
+{ _id: 103, name: 'Aman', age: 22, branch: 'CSE', addressId: 503 }
+CollegeDB> db.addresses.findOne({
+|     _id: 503
+| })
+{ _id: 503, city: 'Chandigarh', state: 'Chandigarh', pincode: 160001 }
+CollegeDB> const student = db.students.findOne({ _id: 103 });
+
+CollegeDB> const address = db.addresses.findOne({
+|     _id: student.addressId
+| });
+
+CollegeDB> printjson({
+|     student: student,
+|     address: address
+| });
+{
+  student: {
+    _id: 103,
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE',
+    addressId: 503
+  },
+  address: {
+    _id: 503,
+    city: 'Chandigarh',
+    state: 'Chandigarh',
+    pincode: 160001
+  }
+}
+
+CollegeDB> db.students.aggregate([
+|     {
+|         $lookup: {
+|             from: "addresses",
+|             localField: "addressId",
+|             foreignField: "_id",
+|             as: "addressDetails"
+|         }
+|     }
+| ])
+[
+  {
+    _id: 101,
+    name: 'Rahul',
+    age: 21,
+    branch: 'CSE',
+    address: { city: 'Chandigarh', state: 'Chandigarh', pincode: 143001 },
+    skills: [ 'Python' ],
+    addressDetails: []
+  },
+  { _id: 102, name: 'Priya', age: 20, branch: 'IT', addressDetails: [] },
+  {
+    _id: 103,
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE',
+    addressId: 503,
+    addressDetails: [
+      { _id: 503, city: 'Chandigarh', state: 'Chandigarh', pincode: 160001 }
+    ]
+  },
+  {
+    _id: 104,
+    name: 'Neha',
+    age: 21,
+    branch: 'IT',
+    addressId: 502,
+    addressDetails: [ { _id: 502, city: 'Delhi', state: 'Delhi', pincode: 110001 } ]
+  }
+]
+CollegeDB> db.students.aggregate([
+|     {
+|         $lookup: {
+|             from: "addresses",
+|             localField: "addressId",
+|             foreignField: "_id",
+|             as: "addressDetails"
+|         }
+|     },
+|     {
+|         $unwind: "$addressDetails"
+|     },
+|     {
+|         $project: {
+|             name: 1,
+|             branch: 1,
+|             "addressDetails.city": 1,
+|             "addressDetails.state": 1,
+|             _id: 0
+|         }
+|     }
+| ])
+[
+  {
+    name: 'Aman',
+    branch: 'CSE',
+    addressDetails: { city: 'Chandigarh', state: 'Chandigarh' }
+  },
+  {
+    name: 'Neha',
+    branch: 'IT',
+    addressDetails: { city: 'Delhi', state: 'Delhi' }
+  }
+]
+CollegeDB> db.addresses.updateOne(
+|     { _id: 503 },
+|     {
+|         $set: {
+|             city: "Mohali",
+|             state: "Punjab"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.students.aggregate([
+|     {
+|         $match: {
+|             _id: 103
+|         }
+|     },
+|     {
+|         $lookup: {
+|             from: "addresses",
+|             localField: "addressId",
+|             foreignField: "_id",
+|             as: "addressDetails"
+|         }
+|     }
+| ])
+[
+  {
+    _id: 103,
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE',
+    addressId: 503,
+    addressDetails: [ { _id: 503, city: 'Mohali', state: 'Punjab', pincode: 160001 } ]
+  }
+]
+CollegeDB> db.students.updateOne(
+|     { _id: 103 },
+|     {
+|         $unset: {
+|             addressId: ""
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CollegeDB> db.addresses.deleteOne({
+|     _id: 503
+| })
+{ acknowledged: true, deletedCount: 1 }
+CollegeDB> db.courses.insertMany([
+|     {
+|         _id: 201,
+|         courseName: "MongoDB",
+|         duration: "3 Months"
+|     },
+|     {
+|         _id: 202,
+|         courseName: "Python",
+|         duration: "2 Months"
+|     },
+|     {
+|         _id: 203,
+|         courseName: "Data Science",
+|         duration: "4 Months"
+|     }
+| ])
+{ acknowledged: true, insertedIds: { '0': 201, '1': 202, '2': 203 } }
+CollegeDB> db.enrollments.insertMany([
+|     {
+|         studentId: 101,
+|         courseId: 201
+|     },
+|     {
+|         studentId: 101,
+|         courseId: 202
+|     },
+|     {
+|         studentId: 103,
+|         courseId: 201
+|     },
+|     {
+|         studentId: 104,
+|         courseId: 203
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b280e0600960e8fb954a14c'),
+    '1': ObjectId('6b280e0600960e8fb954a14d'),
+    '2': ObjectId('6b280e0600960e8fb954a14e'),
+    '3': ObjectId('6b280e0600960e8fb954a14f')
+  }
+}
+CollegeDB> db.enrollments.find({
+|     studentId: 101
+| })
+[
+  {
+    _id: ObjectId('6b280e0600960e8fb954a14c'),
+    studentId: 101,
+    courseId: 201
+  },
+  {
+    _id: ObjectId('6b280e0600960e8fb954a14d'),
+    studentId: 101,
+    courseId: 202
+  }
+]
+CollegeDB> const enrollments = db.enrollments.find({
+|     studentId: 101
+| }).toArray();
+|
+| const courseIds = enrollments.map(function(item) {
+|     return item.courseId;
+| });
+|
+| db.courses.find({
+|     _id: { $in: courseIds }
+| });
+[
+  { _id: 201, courseName: 'MongoDB', duration: '3 Months' },
+  { _id: 202, courseName: 'Python', duration: '2 Months' }
+]
+CollegeDB> db.enrollments.aggregate([
+|     {
+|         $match: {
+|             studentId: 101
+|         }
+|     },
+|     {
+|         $lookup: {
+|             from: "courses",
+|             localField: "courseId",
+|             foreignField: "_id",
+|             as: "courseDetails"
+|         }
+|     },
+|     {
+|         $unwind: "$courseDetails"
+|     },
+|     {
+|         $project: {
+|             studentId: 1,
+|             "courseDetails.courseName": 1,
+|             "courseDetails.duration": 1,
+|             _id: 0
+|         }
+|     }
+| ])
+[
+  {
+    studentId: 101,
+    courseDetails: { courseName: 'MongoDB', duration: '3 Months' }
+  },
+  {
+    studentId: 101,
+    courseDetails: { courseName: 'Python', duration: '2 Months' }
+  }
+]
+CollegeDB> db.enrollments.insertOne({
+|     studentId: 101,
+|     courseId: 203
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b280e2400960e8fb954a150')
+}
+CollegeDB> db.enrollments.deleteOne({
+|     studentId: 101,
+|     courseId: 202
+| })
+{ acknowledged: true, deletedCount: 1 }
+CollegeDB> db.enrollments.find({
+|     studentId: 101
+| })
+[
+  {
+    _id: ObjectId('6b280e0600960e8fb954a14c'),
+    studentId: 101,
+    courseId: 201
+  },
+  {
+    _id: ObjectId('6b280e2400960e8fb954a150'),
+    studentId: 101,
+    courseId: 203
+  }
+]
+CollegeDB> show collections
+addresses
+courses
+enrollments
+students
+CollegeDB> db.students.find()
+[
+  {
+    _id: 101,
+    name: 'Rahul',
+    age: 21,
+    branch: 'CSE',
+    address: { city: 'Chandigarh', state: 'Chandigarh', pincode: 143001 },
+    skills: [ 'Python' ]
+  },
+  { _id: 102, name: 'Priya', age: 20, branch: 'IT' },
+  { _id: 103, name: 'Aman', age: 22, branch: 'CSE' },
+  { _id: 104, name: 'Neha', age: 21, branch: 'IT', addressId: 502 }
+]
+CollegeDB> db.addresses.find()
+[
+  { _id: 501, city: 'Amritsar', state: 'Punjab', pincode: 143001 },
+  { _id: 502, city: 'Delhi', state: 'Delhi', pincode: 110001 }
+]
+CollegeDB> db.courses.find()
+[
+  { _id: 201, courseName: 'MongoDB', duration: '3 Months' },
+  { _id: 202, courseName: 'Python', duration: '2 Months' },
+  { _id: 203, courseName: 'Data Science', duration: '4 Months' }
+]
+CollegeDB> db.enrollments.find()
+[
+  {
+    _id: ObjectId('6b280e0600960e8fb954a14c'),
+    studentId: 101,
+    courseId: 201
+  },
+  {
+    _id: ObjectId('6b280e0600960e8fb954a14e'),
+    studentId: 103,
+    courseId: 201
+  },
+  {
+    _id: ObjectId('6b280e0600960e8fb954a14f'),
+    studentId: 104,
+    courseId: 203
+  },
+  {
+    _id: ObjectId('6b280e2400960e8fb954a150'),
+    studentId: 101,
+    courseId: 203
+  }
+]
+CollegeDB> db.dropDatabase()
+{ ok: 1, dropped: 'CollegeDB' }
+CollegeDB>
