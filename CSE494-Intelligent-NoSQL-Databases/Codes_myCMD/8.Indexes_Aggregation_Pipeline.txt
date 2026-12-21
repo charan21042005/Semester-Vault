@@ -1,0 +1,971 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b28f8e3c596ef5511c53885
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-21T12:54:28.451+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> dbs
+ReferenceError: dbs is not defined
+test> show dbs
+IndexDB         100.00 KiB
+ShopDB          128.00 KiB
+ShopPracticeDB  224.00 KiB
+admin            40.00 KiB
+config           36.00 KiB
+local           116.00 KiB
+test> use SalesDB
+switched to db SalesDB
+SalesDB> db.createCollection("customers")
+{ ok: 1 }
+SalesDB> db.createCollection("orders")
+{ ok: 1 }
+SalesDB> db.createCollection("products")
+{ ok: 1 }
+SalesDB> show collections
+customers
+orders
+products
+SalesDB> db.customers.insertMany([
+| {
+|   _id: 1,
+|   name: "Rahul",
+|   city: "Amritsar"
+| },
+| {
+|  _id: 2,
+|  name: "Priya",
+|  city:"Delhi"
+| },
+| {
+| _id: 3,
+| name: "Aman",
+| city: "Amritsar"
+| },
+| {
+|         _id: 4,
+|         name: "Neha",
+|         city: "Chandigarh"
+|     }
+| ])
+|
+{ acknowledged: true, insertedIds: { '0': 1, '1': 2, '2': 3, '3': 4 } }
+SalesDB> db.products.insertMany([
+|     {
+|         _id: 101,
+|         name: "Laptop",
+|         category: "Electronics",
+|         price: 50000,
+|         description: "Powerful laptop for programming"
+|     },
+|
+|     {
+|         _id: 102,
+|         name: "Mouse",
+|         category: "Accessories",
+|         price: 500,
+|         description: "Wireless computer mouse"
+|     },
+|
+|     {
+|         _id: 103,
+|         name: "Keyboard",
+|         category: "Accessories",
+|         price: 1000,
+|         description: "Mechanical gaming keyboard"
+|     }
+| ])
+{ acknowledged: true, insertedIds: { '0': 101, '1': 102, '2': 103 } }
+SalesDB> db.orders.insertMany([
+|     {
+|         _id: 201,
+|         customerId: 1,
+|         city: "Amritsar",
+|
+|         amount: 50000,
+|
+|         orderDate: new Date("2026-01-10"),
+|
+|         products: [
+|             {
+|                 productId: 101,
+|                 name: "Laptop",
+|                 price: 50000,
+|                 quantity: 1
+|             }
+|         ]
+|     },
+|
+|     {
+|         _id: 202,
+|         customerId: 2,
+|         city: "Delhi",
+|
+|         amount: 1500,
+|
+|         orderDate: new Date("2026-01-15"),
+|
+|         products: [
+|             {
+|                 productId: 102,
+|                 name: "Mouse",
+|                 price: 500,
+|                 quantity: 1
+|             },
+|
+|             {
+|                 productId: 103,
+|                 name: "Keyboard",
+|                 price: 1000,
+|                 quantity: 1
+|             }
+|         ]
+|     },
+|
+|     {
+|         _id: 203,
+|         customerId: 1,
+|         city: "Amritsar",
+|
+|         amount: 2000,
+|
+|         orderDate: new Date("2026-02-05"),
+|
+|         products: [
+|             {
+|                 productId: 102,
+|                 name: "Mouse",
+|                 price: 500,
+|                 quantity: 2
+|             },
+|
+|             {
+|                 productId: 103,
+|                 name: "Keyboard",
+|                 price: 1000,
+|                 quantity: 1
+|             }
+|         ]
+|     },
+|
+|     {
+|         _id: 204,
+|         customerId: 3,
+|         city: "Amritsar",
+|
+|         amount: 500,
+|
+|         orderDate: new Date("2026-02-10"),
+|
+|         products: [
+|             {
+|                 productId: 102,
+|                 name: "Mouse",
+|                 price: 500,
+|                 quantity: 1
+|             }
+|         ]
+|     },
+|
+|     {
+|         _id: 205,
+|         customerId: 4,
+|         city: "Chandigarh",
+|
+|         amount: 50000,
+|
+|         orderDate: new Date("2026-03-01"),
+|
+|         products: [
+|             {
+|                 productId: 101,
+|                 name: "Laptop",
+|                 price: 50000,
+|                 quantity: 1
+|             }
+|         ]
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: { '0': 201, '1': 202, '2': 203, '3': 204, '4': 205 }
+}
+SalesDB> db.orders.find()
+[
+  {
+    _id: 201,
+    customerId: 1,
+    city: 'Amritsar',
+    amount: 50000,
+    orderDate: ISODate('2026-01-10T00:00:00.000Z'),
+    products: [ { productId: 101, name: 'Laptop', price: 50000, quantity: 1 } ]
+  },
+  {
+    _id: 202,
+    customerId: 2,
+    city: 'Delhi',
+    amount: 1500,
+    orderDate: ISODate('2026-01-15T00:00:00.000Z'),
+    products: [
+      { productId: 102, name: 'Mouse', price: 500, quantity: 1 },
+      { productId: 103, name: 'Keyboard', price: 1000, quantity: 1 }
+    ]
+  },
+  {
+    _id: 203,
+    customerId: 1,
+    city: 'Amritsar',
+    amount: 2000,
+    orderDate: ISODate('2026-02-05T00:00:00.000Z'),
+    products: [
+      { productId: 102, name: 'Mouse', price: 500, quantity: 2 },
+      { productId: 103, name: 'Keyboard', price: 1000, quantity: 1 }
+    ]
+  },
+  {
+    _id: 204,
+    customerId: 3,
+    city: 'Amritsar',
+    amount: 500,
+    orderDate: ISODate('2026-02-10T00:00:00.000Z'),
+    products: [ { productId: 102, name: 'Mouse', price: 500, quantity: 1 } ]
+  },
+  {
+    _id: 205,
+    customerId: 4,
+    city: 'Chandigarh',
+    amount: 50000,
+    orderDate: ISODate('2026-03-01T00:00:00.000Z'),
+    products: [ { productId: 101, name: 'Laptop', price: 50000, quantity: 1 } ]
+  }
+]
+SalesDB> db.orders.createIndex({
+|     city: 1
+| })
+city_1
+SalesDB> db.orders.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { city: 1 }, name: 'city_1' }
+]
+SalesDB> db.orders.find({
+| city: "Amritsar"
+| })
+[
+  {
+    _id: 201,
+    customerId: 1,
+    city: 'Amritsar',
+    amount: 50000,
+    orderDate: ISODate('2026-01-10T00:00:00.000Z'),
+    products: [ { productId: 101, name: 'Laptop', price: 50000, quantity: 1 } ]
+  },
+  {
+    _id: 203,
+    customerId: 1,
+    city: 'Amritsar',
+    amount: 2000,
+    orderDate: ISODate('2026-02-05T00:00:00.000Z'),
+    products: [
+      { productId: 102, name: 'Mouse', price: 500, quantity: 2 },
+      { productId: 103, name: 'Keyboard', price: 1000, quantity: 1 }
+    ]
+  },
+  {
+    _id: 204,
+    customerId: 3,
+    city: 'Amritsar',
+    amount: 500,
+    orderDate: ISODate('2026-02-10T00:00:00.000Z'),
+    products: [ { productId: 102, name: 'Mouse', price: 500, quantity: 1 } ]
+  }
+]
+SalesDB> db.orders.find({
+|     city: "Amritsar"
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'SalesDB.orders',
+    parsedQuery: { city: { '$eq': 'Amritsar' } },
+    indexFilterSet: false,
+    queryHash: 'DE2E7A09',
+    planCacheShapeHash: 'DE2E7A09',
+    planCacheKey: '1D4DE2C1',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'SalesDB.orders',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'SalesDB.orders',
+        keyPattern: { city: 1 },
+        indexName: 'city_1',
+        isMultiKey: false,
+        multiKeyPaths: { city: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { city: [ '["Amritsar", "Amritsar"]' ] }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 3,
+    executionTimeMillis: 4,
+    totalKeysExamined: 3,
+    totalDocsExamined: 3,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 3,
+      executionTimeMillisEstimate: 0,
+      works: 4,
+      advanced: 3,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      nss: 'SalesDB.orders',
+      docsExamined: 3,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 3,
+        executionTimeMillisEstimate: 0,
+        works: 4,
+        advanced: 3,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        nss: 'SalesDB.orders',
+        keyPattern: { city: 1 },
+        indexName: 'city_1',
+        isMultiKey: false,
+        multiKeyPaths: { city: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { city: [ '["Amritsar", "Amritsar"]' ] },
+        keysExamined: 3,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: '619671FB7CF9B5602BA490D9404247112299F2C35C480D3D99A67541CBFF423C',
+  command: { find: 'orders', filter: { city: 'Amritsar' }, '$db': 'SalesDB' },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+SalesDB> db.orders.createIndex({
+|     city: 1,
+|     amount: -1
+| })
+city_1_amount_-1
+SalesDB> db.orders.find({
+|     city: "Amritsar"
+| }).sort({
+|     amount: -1
+| })
+[
+  {
+    _id: 201,
+    customerId: 1,
+    city: 'Amritsar',
+    amount: 50000,
+    orderDate: ISODate('2026-01-10T00:00:00.000Z'),
+    products: [ { productId: 101, name: 'Laptop', price: 50000, quantity: 1 } ]
+  },
+  {
+    _id: 203,
+    customerId: 1,
+    city: 'Amritsar',
+    amount: 2000,
+    orderDate: ISODate('2026-02-05T00:00:00.000Z'),
+    products: [
+      { productId: 102, name: 'Mouse', price: 500, quantity: 2 },
+      { productId: 103, name: 'Keyboard', price: 1000, quantity: 1 }
+    ]
+  },
+  {
+    _id: 204,
+    customerId: 3,
+    city: 'Amritsar',
+    amount: 500,
+    orderDate: ISODate('2026-02-10T00:00:00.000Z'),
+    products: [ { productId: 102, name: 'Mouse', price: 500, quantity: 1 } ]
+  }
+]
+SalesDB> db.orders.find({
+|     city: "Amritsar"
+| }).sort({
+|     amount: -1
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'SalesDB.orders',
+    parsedQuery: { city: { '$eq': 'Amritsar' } },
+    indexFilterSet: false,
+    queryHash: '48B4EE32',
+    planCacheShapeHash: '48B4EE32',
+    planCacheKey: '36A1CB80',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'SalesDB.orders',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'SalesDB.orders',
+        keyPattern: { city: 1, amount: -1 },
+        indexName: 'city_1_amount_-1',
+        isMultiKey: false,
+        multiKeyPaths: { city: [], amount: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          city: [ '["Amritsar", "Amritsar"]' ],
+          amount: [ '[MaxKey, MinKey]' ]
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'SORT',
+        sortPattern: { amount: -1 },
+        memLimit: 104857600,
+        type: 'simple',
+        inputStage: {
+          stage: 'FETCH',
+          nss: 'SalesDB.orders',
+          inputStage: {
+            stage: 'IXSCAN',
+            nss: 'SalesDB.orders',
+            keyPattern: { city: 1 },
+            indexName: 'city_1',
+            isMultiKey: false,
+            multiKeyPaths: { city: [] },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: { city: [ '["Amritsar", "Amritsar"]' ] }
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 3,
+    executionTimeMillis: 0,
+    totalKeysExamined: 3,
+    totalDocsExamined: 3,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 3,
+      executionTimeMillisEstimate: 0,
+      works: 5,
+      advanced: 3,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      nss: 'SalesDB.orders',
+      docsExamined: 3,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 3,
+        executionTimeMillisEstimate: 0,
+        works: 4,
+        advanced: 3,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        nss: 'SalesDB.orders',
+        keyPattern: { city: 1, amount: -1 },
+        indexName: 'city_1_amount_-1',
+        isMultiKey: false,
+        multiKeyPaths: { city: [], amount: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          city: [ '["Amritsar", "Amritsar"]' ],
+          amount: [ '[MaxKey, MinKey]' ]
+        },
+        keysExamined: 3,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: '89C34B48797EFB84BA3527C164819F6EB53E733E2F45A1C63BE58F5942D644ED',
+  command: {
+    find: 'orders',
+    filter: { city: 'Amritsar' },
+    sort: { amount: -1 },
+    '$db': 'SalesDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+SalesDB> db.products.createIndex({
+|     description: "text"
+| })
+description_text
+SalesDB> db.products.find({
+|     $text: {
+|         $search: "programming"
+|     }
+| })
+[
+  {
+    _id: 101,
+    name: 'Laptop',
+    category: 'Electronics',
+    price: 50000,
+    description: 'Powerful laptop for programming'
+  }
+]
+SalesDB> db.products.find({
+|     $text: {
+|         $search: "wireless"
+|     }
+| })
+[
+  {
+    _id: 102,
+    name: 'Mouse',
+    category: 'Accessories',
+    price: 500,
+    description: 'Wireless computer mouse'
+  }
+]
+SalesDB> db.customers.createIndex({
+|     name: 1,
+|     city: 1
+| })
+name_1_city_1
+SalesDB> db.customers.find(
+|     {
+|         name: "Rahul"
+|     },
+|     {
+|         name: 1,
+|         city: 1,
+|         _id: 0
+|     }
+| )
+[ { name: 'Rahul', city: 'Amritsar' } ]
+SalesDB> db.customers.find(
+|     {
+|         name: "Rahul"
+|     },
+|     {
+|         name: 1,
+|         city: 1,
+|         _id: 0
+|     }
+| ).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'SalesDB.customers',
+    parsedQuery: { name: { '$eq': 'Rahul' } },
+    indexFilterSet: false,
+    queryHash: '4DA623C3',
+    planCacheShapeHash: '4DA623C3',
+    planCacheKey: 'DDC925B1',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_COVERED',
+      transformBy: { name: 1, city: 1, _id: 0 },
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'SalesDB.customers',
+        keyPattern: { name: 1, city: 1 },
+        indexName: 'name_1_city_1',
+        isMultiKey: false,
+        multiKeyPaths: { name: [], city: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          name: [ '["Rahul", "Rahul"]' ],
+          city: [ '[MinKey, MaxKey]' ]
+        }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 1,
+    executionTimeMillis: 0,
+    totalKeysExamined: 1,
+    totalDocsExamined: 0,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_COVERED',
+      nReturned: 1,
+      executionTimeMillisEstimate: 0,
+      works: 2,
+      advanced: 1,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      transformBy: { name: 1, city: 1, _id: 0 },
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 1,
+        executionTimeMillisEstimate: 0,
+        works: 2,
+        advanced: 1,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        nss: 'SalesDB.customers',
+        keyPattern: { name: 1, city: 1 },
+        indexName: 'name_1_city_1',
+        isMultiKey: false,
+        multiKeyPaths: { name: [], city: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          name: [ '["Rahul", "Rahul"]' ],
+          city: [ '[MinKey, MaxKey]' ]
+        },
+        keysExamined: 1,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: '16447EE73C6428FD66D1A572832CDE0A5354786DE5421643727AFCF5C0C032C7',
+  command: {
+    find: 'customers',
+    filter: { name: 'Rahul' },
+    projection: { name: 1, city: 1, _id: 0 },
+    '$db': 'SalesDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+SalesDB> db.orders.aggregate([
+|     {
+|         $group: {
+|             _id: null,
+|
+|             totalRevenue: {
+|                 $sum: "$amount"
+|             }
+|         }
+|     }
+| ])
+[ { _id: null, totalRevenue: 104000 } ]
+SalesDB> db.orders.aggregate([
+|     {
+|         $group: {
+|             _id: "$city",
+|
+|             totalRevenue: {
+|                 $sum: "$amount"
+|             }
+|         }
+|     },
+|
+|     {
+|         $sort: {
+|             totalRevenue: -1
+|         }
+|     }
+| ])
+[
+  { _id: 'Amritsar', totalRevenue: 52500 },
+  { _id: 'Chandigarh', totalRevenue: 50000 },
+  { _id: 'Delhi', totalRevenue: 1500 }
+]
+SalesDB> db.orders.aggregate([
+|     {
+|         $group: {
+|             _id: "$city",
+|
+|             totalOrders: {
+|                 $sum: 1
+|             }
+|         }
+|     }
+| ])
+[
+  { _id: 'Delhi', totalOrders: 1 },
+  { _id: 'Amritsar', totalOrders: 3 },
+  { _id: 'Chandigarh', totalOrders: 1 }
+]
+SalesDB> db.orders.aggregate([
+|     {
+|         $group: {
+|             _id: null,
+|
+|             averageAmount: {
+|                 $avg: "$amount"
+|             }
+|         }
+|     }
+| ])
+[ { _id: null, averageAmount: 20800 } ]
+SalesDB> db.orders.aggregate([
+|     {
+|         $sort: {
+|             amount: -1
+|         }
+|     },
+|
+|     {
+|         $limit: 2
+|     },
+|
+|     {
+|         $project: {
+|             customerId: 1,
+|             amount: 1,
+|             _id: 0
+|         }
+|     }
+| ])
+[ { customerId: 4, amount: 50000 }, { customerId: 1, amount: 50000 } ]
+SalesDB> db.orders.aggregate([
+|     {
+|         $unwind: "$products"
+|     },
+|
+|     {
+|         $group: {
+|             _id: "$products.name",
+|
+|             totalQuantity: {
+|                 $sum: "$products.quantity"
+|             }
+|         }
+|     },
+|
+|     {
+|         $sort: {
+|             totalQuantity: -1
+|         }
+|     }
+| ])
+[
+  { _id: 'Mouse', totalQuantity: 4 },
+  { _id: 'Keyboard', totalQuantity: 2 },
+  { _id: 'Laptop', totalQuantity: 2 }
+]
+SalesDB> db.orders.aggregate([
+|     {
+|         $unwind: "$products"
+|     },
+|
+|     {
+|         $group: {
+|             _id: "$products.name",
+|
+|             totalRevenue: {
+|                 $sum: {
+|                     $multiply: [
+|                         "$products.price",
+|                         "$products.quantity"
+|                     ]
+|                 }
+|             }
+|         }
+|     },
+|
+|     {
+|         $sort: {
+|             totalRevenue: -1
+|         }
+|     }
+| ])
+[
+  { _id: 'Laptop', totalRevenue: 100000 },
+  { _id: 'Keyboard', totalRevenue: 2000 },
+  { _id: 'Mouse', totalRevenue: 2000 }
+]
+SalesDB> db.orders.aggregate([
+|     {
+|         $lookup: {
+|             from: "customers",
+|
+|             localField: "customerId",
+|             foreignField: "_id",
+|
+|             as: "customerDetails"
+|         }
+|     },
+|
+|     {
+|         $unwind: "$customerDetails"
+|     },
+|
+|     {
+|         $project: {
+|             _id: 0,
+|
+|             customerName: "$customerDetails.name",
+|             city: 1,
+|             amount: 1
+|         }
+|     }
+| ])
+[
+  { city: 'Amritsar', amount: 50000, customerName: 'Rahul' },
+  { city: 'Delhi', amount: 1500, customerName: 'Priya' },
+  { city: 'Amritsar', amount: 2000, customerName: 'Rahul' },
+  { city: 'Amritsar', amount: 500, customerName: 'Aman' },
+  { city: 'Chandigarh', amount: 50000, customerName: 'Neha' }
+]
+SalesDB> show collections
+|
+customers
+orders
+products
+SalesDB> db.orders.getIndexes()
+|
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { city: 1 }, name: 'city_1' },
+  { v: 2, key: { city: 1, amount: -1 }, name: 'city_1_amount_-1' }
+]
+SalesDB> db.customers.getIndexes()
+|
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { name: 1, city: 1 }, name: 'name_1_city_1' }
+]
+SalesDB> db.products.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  {
+    v: 2,
+    key: { _fts: 'text', _ftsx: 1 },
+    name: 'description_text',
+    weights: { description: 1 },
+    default_language: 'english',
+    language_override: 'language',
+    textIndexVersion: 3
+  }
+]
+SalesDB>
