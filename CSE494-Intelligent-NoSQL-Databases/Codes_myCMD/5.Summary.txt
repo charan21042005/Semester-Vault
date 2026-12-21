@@ -1,0 +1,1345 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b2813bda78b4831e357ba8f
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-19T17:34:56.487+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use LibraryDB
+switched to db LibraryDB
+LibraryDB> db
+LibraryDB
+LibraryDB> db.createCollection("books")
+{ ok: 1 }
+LibraryDB> show collections
+books
+LibraryDB> db.createCollection("members")
+{ ok: 1 }
+LibraryDB> db.createCollection("borrowRecords")
+{ ok: 1 }
+LibraryDB> db.books.insertOne({
+|     title: "The Alchemist",
+|     author: "Paulo Coelho",
+|     price: 350,
+|     category: "Fiction",
+|     available: true
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b2813efa78b4831e357ba90')
+}
+LibraryDB> db.books.insertMany([
+|     {
+|         title: "Atomic Habits",
+|         author: "James Clear",
+|         price: 450,
+|         category: "Self Help",
+|         available: true
+|     },
+|     {
+|         title: "Rich Dad Poor Dad",
+|         author: "Robert Kiyosaki",
+|         price: 300,
+|         category: "Finance",
+|         available: true
+|     },
+|     {
+|         title: "Clean Code",
+|         author: "Robert C. Martin",
+|         price: 550,
+|         category: "Programming",
+|         available: true
+|     },
+|     {
+|         title: "Python Crash Course",
+|         author: "Eric Matthes",
+|         price: 600,
+|         category: "Programming",
+|         available: false
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b2813f6a78b4831e357ba91'),
+    '1': ObjectId('6b2813f6a78b4831e357ba92'),
+    '2': ObjectId('6b2813f6a78b4831e357ba93'),
+    '3': ObjectId('6b2813f6a78b4831e357ba94')
+  }
+}
+LibraryDB> db.books.find()
+[
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba93'),
+    title: 'Clean Code',
+    author: 'Robert C. Martin',
+    price: 550,
+    category: 'Programming',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba94'),
+    title: 'Python Crash Course',
+    author: 'Eric Matthes',
+    price: 600,
+    category: 'Programming',
+    available: false
+  }
+]
+LibraryDB> db.books.findOne({
+|     title: "Atomic Habits"
+| })
+{
+  _id: ObjectId('6b2813f6a78b4831e357ba91'),
+  title: 'Atomic Habits',
+  author: 'James Clear',
+  price: 450,
+  category: 'Self Help',
+  available: true
+}
+LibraryDB> db.books.find(
+|     {},
+|     {
+|         title: 1,
+|         author: 1,
+|         price: 1,
+|         _id: 0
+|     }
+| )
+[
+  { title: 'The Alchemist', author: 'Paulo Coelho', price: 350 },
+  { title: 'Atomic Habits', author: 'James Clear', price: 450 },
+  { title: 'Rich Dad Poor Dad', author: 'Robert Kiyosaki', price: 300 },
+  { title: 'Clean Code', author: 'Robert C. Martin', price: 550 },
+  { title: 'Python Crash Course', author: 'Eric Matthes', price: 600 }
+]
+LibraryDB> db.books.find({
+|     price: { $gt: 400 }
+| })
+[
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba93'),
+    title: 'Clean Code',
+    author: 'Robert C. Martin',
+    price: 550,
+    category: 'Programming',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba94'),
+    title: 'Python Crash Course',
+    author: 'Eric Matthes',
+    price: 600,
+    category: 'Programming',
+    available: false
+  }
+]
+LibraryDB> db.books.find({
+|     category: "Programming"
+| })
+[
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba93'),
+    title: 'Clean Code',
+    author: 'Robert C. Martin',
+    price: 550,
+    category: 'Programming',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba94'),
+    title: 'Python Crash Course',
+    author: 'Eric Matthes',
+    price: 600,
+    category: 'Programming',
+    available: false
+  }
+]
+LibraryDB> db.books.find({
+|     available: true
+| })
+[
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba93'),
+    title: 'Clean Code',
+    author: 'Robert C. Martin',
+    price: 550,
+    category: 'Programming',
+    available: true
+  }
+]
+LibraryDB>
+(To exit, press Ctrl+C again or Ctrl+D or type .exit)
+LibraryDB> db.books.find({
+|     price: {
+|         $gte: 300,
+|         $lte: 500
+|     }
+| })
+[
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  }
+]
+LibraryDB> db.books.find({
+|     category: {
+|         $in: ["Fiction", "Finance"]
+|     }
+| })
+[
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  }
+]
+LibraryDB> db.books.find().sort({
+|     price: 1
+| })
+[
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba93'),
+    title: 'Clean Code',
+    author: 'Robert C. Martin',
+    price: 550,
+    category: 'Programming',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba94'),
+    title: 'Python Crash Course',
+    author: 'Eric Matthes',
+    price: 600,
+    category: 'Programming',
+    available: false
+  }
+]
+LibraryDB> db.books.find().sort({
+|     price: -1
+| })
+[
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba94'),
+    title: 'Python Crash Course',
+    author: 'Eric Matthes',
+    price: 600,
+    category: 'Programming',
+    available: false
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba93'),
+    title: 'Clean Code',
+    author: 'Robert C. Martin',
+    price: 550,
+    category: 'Programming',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  }
+]
+LibraryDB> db.books.find().limit(3)
+[
+  {
+    _id: ObjectId('6b2813efa78b4831e357ba90'),
+    title: 'The Alchemist',
+    author: 'Paulo Coelho',
+    price: 350,
+    category: 'Fiction',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba91'),
+    title: 'Atomic Habits',
+    author: 'James Clear',
+    price: 450,
+    category: 'Self Help',
+    available: true
+  },
+  {
+    _id: ObjectId('6b2813f6a78b4831e357ba92'),
+    title: 'Rich Dad Poor Dad',
+    author: 'Robert Kiyosaki',
+    price: 300,
+    category: 'Finance',
+    available: true
+  }
+]
+LibraryDB> db.books.updateOne(
+|     { title: "Atomic Habits" },
+|     {
+|         $set: {
+|             price: 500
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> db.books.findOne({
+|     title: "Atomic Habits"
+| })
+{
+  _id: ObjectId('6b2813f6a78b4831e357ba91'),
+  title: 'Atomic Habits',
+  author: 'James Clear',
+  price: 500,
+  category: 'Self Help',
+  available: true
+}
+LibraryDB> db.books.updateMany(
+|     { category: "Programming" },
+|     {
+|         $set: {
+|             available: true
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> db.books.updateOne(
+|     { title: "The Alchemist" },
+|     {
+|         $inc: {
+|             price: 50
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> db.books.updateOne(
+|     { title: "The Alchemist" },
+|     {
+|         $set: {
+|             publisher: "HarperCollins"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> db.books.updateOne(
+|     { title: "The Alchemist" },
+|     {
+|         $unset: {
+|             publisher: ""
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> db.books.deleteOne({
+|     title: "Rich Dad Poor Dad"
+| })
+{ acknowledged: true, deletedCount: 1 }
+LibraryDB> db.books.deleteMany({
+|     available: false
+| })
+{ acknowledged: true, deletedCount: 0 }
+LibraryDB> db.books.deleteMany({})
+{ acknowledged: true, deletedCount: 4 }
+LibraryDB> db.books.insertOne({
+|     title: "MongoDB Complete Guide",
+|
+|     price: 700,
+|
+|     quantity: NumberInt(10),
+|
+|     totalSales: NumberLong("5000"),
+|
+|     rating: 4.5,
+|
+|     discount: NumberDecimal("10.50"),
+|
+|     available: true,
+|
+|     publishedDate: new Date("2025-01-15"),
+|
+|     tags: ["MongoDB", "Database", "NoSQL"],
+|
+|     publisher: {
+|         name: "Tech Publications",
+|         country: "India"
+|     },
+|
+|     remarks: null
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b281510a78b4831e357ba95')
+}
+LibraryDB> db.books.aggregate([
+|     {
+|         $match: {
+|             title: "MongoDB Complete Guide"
+|         }
+|     },
+|     {
+|         $project: {
+|             titleType: { $type: "$title" },
+|             priceType: { $type: "$price" },
+|             quantityType: { $type: "$quantity" },
+|             dateType: { $type: "$publishedDate" },
+|             tagsType: { $type: "$tags" }
+|         }
+|     }
+| ])
+[
+  {
+    _id: ObjectId('6b281510a78b4831e357ba95'),
+    titleType: 'string',
+    priceType: 'int',
+    quantityType: 'int',
+    dateType: 'date',
+    tagsType: 'array'
+  }
+]
+LibraryDB> db.members.insertOne({
+|     name: "Rahul Sharma",
+|     email: "rahul@gmail.com",
+|
+|     address: {
+|         city: "Amritsar",
+|         state: "Punjab",
+|         pincode: 143001
+|     },
+|
+|     phoneNumbers: [
+|         "9876543210",
+|         "9123456780"
+|     ]
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28151da78b4831e357ba96')
+}
+LibraryDB> db.members.findOne({
+|     name: "Rahul Sharma"
+| })
+{
+  _id: ObjectId('6b28151da78b4831e357ba96'),
+  name: 'Rahul Sharma',
+  email: 'rahul@gmail.com',
+  address: { city: 'Amritsar', state: 'Punjab', pincode: 143001 },
+  phoneNumbers: [ '9876543210', '9123456780' ]
+}
+LibraryDB> db.members.find({
+|     "address.city": "Amritsar"
+| })
+[
+  {
+    _id: ObjectId('6b28151da78b4831e357ba96'),
+    name: 'Rahul Sharma',
+    email: 'rahul@gmail.com',
+    address: { city: 'Amritsar', state: 'Punjab', pincode: 143001 },
+    phoneNumbers: [ '9876543210', '9123456780' ]
+  }
+]
+LibraryDB> db.members.updateOne(
+|     { name: "Rahul Sharma" },
+|     {
+|         $set: {
+|             "address.city": "Jalandhar"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> db.members.insertOne({
+|     name: "Priya Verma",
+|     email: "priya@gmail.com"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b281557a78b4831e357ba97')
+}
+LibraryDB> db.addresses.insertOne({
+|     city: "Ludhiana",
+|     state: "Punjab",
+|     pincode: 141001
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28155ca78b4831e357ba98')
+}
+LibraryDB> const member = db.members.findOne({
+|     name: "Priya Verma"
+| })
+|
+| const address = db.addresses.findOne({
+|     city: "Ludhiana"
+| })
+
+LibraryDB> db.members.updateOne(
+|     { _id: member._id },
+|     {
+|         $set: {
+|             addressId: address._id
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+LibraryDB> const priya = db.members.findOne({
+|     name: "Priya Verma"
+| })
+|
+| const priyaAddress = db.addresses.findOne({
+|     _id: priya.addressId
+| })
+|
+| printjson(priya)
+| printjson(priyaAddress)
+{
+  _id: ObjectId('6b281557a78b4831e357ba97'),
+  name: 'Priya Verma',
+  email: 'priya@gmail.com',
+  addressId: ObjectId('6b28155ca78b4831e357ba98')
+}
+{
+  _id: ObjectId('6b28155ca78b4831e357ba98'),
+  city: 'Ludhiana',
+  state: 'Punjab',
+  pincode: 141001
+}
+
+LibraryDB> db.members.aggregate([
+|     {
+|         $match: {
+|             name: "Priya Verma"
+|         }
+|     },
+|     {
+|         $lookup: {
+|             from: "addresses",
+|             localField: "addressId",
+|             foreignField: "_id",
+|             as: "addressDetails"
+|         }
+|     }
+| ])
+[
+  {
+    _id: ObjectId('6b281557a78b4831e357ba97'),
+    name: 'Priya Verma',
+    email: 'priya@gmail.com',
+    addressId: ObjectId('6b28155ca78b4831e357ba98'),
+    addressDetails: [
+      {
+        _id: ObjectId('6b28155ca78b4831e357ba98'),
+        city: 'Ludhiana',
+        state: 'Punjab',
+        pincode: 141001
+      }
+    ]
+  }
+]
+LibraryDB> db.books.createIndex({
+|     title: 1
+| })
+title_1
+LibraryDB> db.books.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { title: 1 }, name: 'title_1' }
+]
+LibraryDB> db.books.createIndex({
+|     category: 1
+| })
+category_1
+LibraryDB> db.books.find({
+|     category: "Programming"
+| })
+
+LibraryDB> db.books.createIndex({
+|     category: 1,
+|     price: 1
+| })
+category_1_price_1
+LibraryDB> db.books.updateOne(
+|     { title: "The Alchemist" },
+|     {
+|         $set: {
+|             description: "A story about dreams and personal journeys"
+|         }
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+LibraryDB> db.books.createIndex({
+|     description: "text"
+| })
+description_text
+LibraryDB> db.books.find({
+|     $text: {
+|         $search: "dreams"
+|     }
+| })
+
+LibraryDB> db.books.find({
+|     category: "Programming"
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'LibraryDB.books',
+    parsedQuery: { category: { '$eq': 'Programming' } },
+    indexFilterSet: false,
+    queryHash: 'A248FCC2',
+    planCacheShapeHash: 'A248FCC2',
+    planCacheKey: '48F963EA',
+    optimizationTimeMillis: 9,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'LibraryDB.books',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'LibraryDB.books',
+        keyPattern: { category: 1 },
+        indexName: 'category_1',
+        isMultiKey: false,
+        multiKeyPaths: { category: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { category: [ '["Programming", "Programming"]' ] }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'FETCH',
+        nss: 'LibraryDB.books',
+        inputStage: {
+          stage: 'IXSCAN',
+          nss: 'LibraryDB.books',
+          keyPattern: { category: 1, price: 1 },
+          indexName: 'category_1_price_1',
+          isMultiKey: false,
+          multiKeyPaths: { category: [], price: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            category: [ '["Programming", "Programming"]' ],
+            price: [ '[MinKey, MaxKey]' ]
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 0,
+    executionTimeMillis: 9,
+    totalKeysExamined: 0,
+    totalDocsExamined: 0,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 0,
+      executionTimeMillisEstimate: 0,
+      works: 2,
+      advanced: 0,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      nss: 'LibraryDB.books',
+      docsExamined: 0,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 0,
+        executionTimeMillisEstimate: 0,
+        works: 1,
+        advanced: 0,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        nss: 'LibraryDB.books',
+        keyPattern: { category: 1 },
+        indexName: 'category_1',
+        isMultiKey: false,
+        multiKeyPaths: { category: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { category: [ '["Programming", "Programming"]' ] },
+        keysExamined: 0,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: 'D5CE2B198CA7733F9A693FE764759829FC79679523EE5D5B8E916BB1E57C0B95',
+  command: {
+    find: 'books',
+    filter: { category: 'Programming' },
+    '$db': 'LibraryDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+LibraryDB> db.books.find({
+|     category: "Programming"
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'LibraryDB.books',
+    parsedQuery: { category: { '$eq': 'Programming' } },
+    indexFilterSet: false,
+    queryHash: 'A248FCC2',
+    planCacheShapeHash: 'A248FCC2',
+    planCacheKey: '48F963EA',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'LibraryDB.books',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'LibraryDB.books',
+        keyPattern: { category: 1 },
+        indexName: 'category_1',
+        isMultiKey: false,
+        multiKeyPaths: { category: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { category: [ '["Programming", "Programming"]' ] }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'FETCH',
+        nss: 'LibraryDB.books',
+        inputStage: {
+          stage: 'IXSCAN',
+          nss: 'LibraryDB.books',
+          keyPattern: { category: 1, price: 1 },
+          indexName: 'category_1_price_1',
+          isMultiKey: false,
+          multiKeyPaths: { category: [], price: [] },
+          isUnique: false,
+          isSparse: false,
+          isPartial: false,
+          indexVersion: 2,
+          direction: 'forward',
+          indexBounds: {
+            category: [ '["Programming", "Programming"]' ],
+            price: [ '[MinKey, MaxKey]' ]
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 0,
+    executionTimeMillis: 0,
+    totalKeysExamined: 0,
+    totalDocsExamined: 0,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 0,
+      executionTimeMillisEstimate: 0,
+      works: 2,
+      advanced: 0,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      nss: 'LibraryDB.books',
+      docsExamined: 0,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 0,
+        executionTimeMillisEstimate: 0,
+        works: 1,
+        advanced: 0,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        nss: 'LibraryDB.books',
+        keyPattern: { category: 1 },
+        indexName: 'category_1',
+        isMultiKey: false,
+        multiKeyPaths: { category: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { category: [ '["Programming", "Programming"]' ] },
+        keysExamined: 0,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: 'D5CE2B198CA7733F9A693FE764759829FC79679523EE5D5B8E916BB1E57C0B95',
+  command: {
+    find: 'books',
+    filter: { category: 'Programming' },
+    '$db': 'LibraryDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+LibraryDB> db.books.find({
+|     title: "The Alchemist"
+| }).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'LibraryDB.books',
+    parsedQuery: { title: { '$eq': 'The Alchemist' } },
+    indexFilterSet: false,
+    queryHash: 'D85AB534',
+    planCacheShapeHash: 'D85AB534',
+    planCacheKey: 'E78EBB19',
+    optimizationTimeMillis: 0,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'FETCH',
+      nss: 'LibraryDB.books',
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'LibraryDB.books',
+        keyPattern: { title: 1 },
+        indexName: 'title_1',
+        isMultiKey: false,
+        multiKeyPaths: { title: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { title: [ '["The Alchemist", "The Alchemist"]' ] }
+      }
+    },
+    rejectedPlans: []
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 0,
+    executionTimeMillis: 0,
+    totalKeysExamined: 0,
+    totalDocsExamined: 0,
+    executionStages: {
+      isCached: false,
+      stage: 'FETCH',
+      nReturned: 0,
+      executionTimeMillisEstimate: 0,
+      works: 1,
+      advanced: 0,
+      needTime: 0,
+      needYield: 0,
+      saveState: 0,
+      restoreState: 0,
+      isEOF: 1,
+      nss: 'LibraryDB.books',
+      docsExamined: 0,
+      alreadyHasObj: 0,
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 0,
+        executionTimeMillisEstimate: 0,
+        works: 1,
+        advanced: 0,
+        needTime: 0,
+        needYield: 0,
+        saveState: 0,
+        restoreState: 0,
+        isEOF: 1,
+        nss: 'LibraryDB.books',
+        keyPattern: { title: 1 },
+        indexName: 'title_1',
+        isMultiKey: false,
+        multiKeyPaths: { title: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: { title: [ '["The Alchemist", "The Alchemist"]' ] },
+        keysExamined: 0,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: 'D974398C190623AAD6CA55F96BB5191C88EA331B634FE4025045C2FE4FFE06F1',
+  command: {
+    find: 'books',
+    filter: { title: 'The Alchemist' },
+    '$db': 'LibraryDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+LibraryDB> db.books.createIndex({
+|     title: 1,
+|     category: 1
+| })
+title_1_category_1
+LibraryDB> db.books.find(
+|     { title: "The Alchemist" },
+|     { title: 1, category: 1, _id: 0 }
+| ).explain("executionStats")
+{
+  explainVersion: '1',
+  queryPlanner: {
+    namespace: 'LibraryDB.books',
+    parsedQuery: { title: { '$eq': 'The Alchemist' } },
+    indexFilterSet: false,
+    queryHash: '01FF350A',
+    planCacheShapeHash: '01FF350A',
+    planCacheKey: 'FFE3E692',
+    optimizationTimeMillis: 10,
+    maxIndexedOrSolutionsReached: false,
+    maxIndexedAndSolutionsReached: false,
+    maxScansToExplodeReached: false,
+    prunedSimilarIndexes: false,
+    winningPlan: {
+      isCached: false,
+      stage: 'PROJECTION_COVERED',
+      transformBy: { title: 1, category: 1, _id: 0 },
+      inputStage: {
+        stage: 'IXSCAN',
+        nss: 'LibraryDB.books',
+        keyPattern: { title: 1, category: 1 },
+        indexName: 'title_1_category_1',
+        isMultiKey: false,
+        multiKeyPaths: { title: [], category: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          title: [ '["The Alchemist", "The Alchemist"]' ],
+          category: [ '[MinKey, MaxKey]' ]
+        }
+      }
+    },
+    rejectedPlans: [
+      {
+        isCached: false,
+        stage: 'PROJECTION_SIMPLE',
+        transformBy: { title: 1, category: 1, _id: 0 },
+        inputStage: {
+          stage: 'FETCH',
+          nss: 'LibraryDB.books',
+          inputStage: {
+            stage: 'IXSCAN',
+            nss: 'LibraryDB.books',
+            keyPattern: { title: 1 },
+            indexName: 'title_1',
+            isMultiKey: false,
+            multiKeyPaths: { title: [] },
+            isUnique: false,
+            isSparse: false,
+            isPartial: false,
+            indexVersion: 2,
+            direction: 'forward',
+            indexBounds: { title: [ '["The Alchemist", "The Alchemist"]' ] }
+          }
+        }
+      }
+    ]
+  },
+  executionStats: {
+    executionSuccess: true,
+    nReturned: 0,
+    executionTimeMillis: 10,
+    totalKeysExamined: 0,
+    totalDocsExamined: 0,
+    executionStages: {
+      isCached: false,
+      stage: 'PROJECTION_COVERED',
+      nReturned: 0,
+      executionTimeMillisEstimate: 11,
+      works: 2,
+      advanced: 0,
+      needTime: 0,
+      needYield: 0,
+      saveState: 1,
+      restoreState: 1,
+      isEOF: 1,
+      transformBy: { title: 1, category: 1, _id: 0 },
+      inputStage: {
+        stage: 'IXSCAN',
+        nReturned: 0,
+        executionTimeMillisEstimate: 11,
+        works: 2,
+        advanced: 0,
+        needTime: 0,
+        needYield: 0,
+        saveState: 1,
+        restoreState: 1,
+        isEOF: 1,
+        nss: 'LibraryDB.books',
+        keyPattern: { title: 1, category: 1 },
+        indexName: 'title_1_category_1',
+        isMultiKey: false,
+        multiKeyPaths: { title: [], category: [] },
+        isUnique: false,
+        isSparse: false,
+        isPartial: false,
+        indexVersion: 2,
+        direction: 'forward',
+        indexBounds: {
+          title: [ '["The Alchemist", "The Alchemist"]' ],
+          category: [ '[MinKey, MaxKey]' ]
+        },
+        keysExamined: 0,
+        seeks: 1,
+        dupsTested: 0,
+        dupsDropped: 0,
+        peakTrackedMemBytes: 0
+      }
+    }
+  },
+  queryShapeHash: '768F564FFB14F8837936D30DFD413BB0C7A65559D16FBE4B700F8112D91EE8B7',
+  command: {
+    find: 'books',
+    filter: { title: 'The Alchemist' },
+    projection: { title: 1, category: 1, _id: 0 },
+    '$db': 'LibraryDB'
+  },
+  serverInfo: {
+    host: 'CHARAN',
+    port: 27017,
+    version: '8.3.7',
+    gitVersion: '34eee04f34989abb7a3d91447976f033f4f74af2'
+  },
+  serverParameters: {
+    internalQueryFacetBufferSizeBytes: 104857600,
+    internalDocumentSourceGroupMaxMemoryBytes: 104857600,
+    internalQueryMaxBlockingSortMemoryUsageBytes: 104857600,
+    internalDocumentSourceSetWindowFieldsMaxMemoryBytes: 104857600,
+    internalQueryFacetMaxOutputDocSizeBytes: 104857600,
+    internalLookupStageIntermediateDocumentMaxSizeBytes: 104857600,
+    internalQueryProhibitBlockingMergeOnMongoS: 0,
+    internalQueryMaxAddToSetBytes: 104857600,
+    internalQueryFrameworkControl: 'trySbeRestricted',
+    internalQueryPlannerIgnoreIndexWithCollationForRegex: 1
+  },
+  ok: 1
+}
+LibraryDB> db.books.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { title: 1 }, name: 'title_1' },
+  { v: 2, key: { category: 1 }, name: 'category_1' },
+  { v: 2, key: { category: 1, price: 1 }, name: 'category_1_price_1' },
+  {
+    v: 2,
+    key: { _fts: 'text', _ftsx: 1 },
+    name: 'description_text',
+    weights: { description: 1 },
+    default_language: 'english',
+    language_override: 'language',
+    textIndexVersion: 3
+  },
+  { v: 2, key: { title: 1, category: 1 }, name: 'title_1_category_1' }
+]
+LibraryDB> db.books.dropIndex("category_1")
+{ nIndexesWas: 6, ok: 1 }
+LibraryDB> db.books.dropIndexes()
+{
+  nIndexesWas: 5,
+  msg: 'non-_id indexes dropped for collection',
+  ok: 1
+}
+LibraryDB> show dbs
+IndexDB    100.00 KiB
+LibraryDB  184.00 KiB
+admin       40.00 KiB
+config      96.00 KiB
+local      116.00 KiB
+LibraryDB> db
+LibraryDB
+LibraryDB> show collections
+addresses
+books
+borrowRecords
+members
+LibraryDB> db.books.renameCollection("libraryBooks")
+{ ok: 1 }
+LibraryDB> db.libraryBooks.drop()
+true
+LibraryDB> db.dropDatabase()
+{ ok: 1, dropped: 'LibraryDB' }
+LibraryDB>
