@@ -8,7 +8,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Course-CSE494-b224ef?style=for-the-badge&logo=mongodb&logoColor=white" alt="Course" />
   <img src="https://img.shields.io/badge/Format-Raw_Code_%26_CMD_Logs-7579ff?style=for-the-badge&logo=windowsterminal&logoColor=white" alt="Format" />
-  <img src="https://img.shields.io/badge/Total_Files-6-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
+  <img src="https://img.shields.io/badge/Total_Files-8-0072ff?style=for-the-badge&logo=files&logoColor=white" alt="Total Files" />
 </div>
 
 <br>
@@ -27,7 +27,7 @@ This directory preserves raw **MongoDB shell (`mongosh`) queries, indexing & `ex
 ## 📂 Indexed Code & CMD Transcripts
 
 <details open>
-<summary><b>🗄️ Section A: MongoDB Shell (mongosh), Schema Modeling & Aggregation Scripts (Files 1 – 6)</b></summary>
+<summary><b>🗄️ Section A: MongoDB Shell (mongosh), Schema Modeling & Aggregation Scripts (Files 1 – 8)</b></summary>
 <br>
 
 | # | Topic | Key Components | File Link |
@@ -38,6 +38,8 @@ This directory preserves raw **MongoDB shell (`mongosh`) queries, indexing & `ex
 | **4** | **Indexes & Performance** | `IndexDB`, Single/Compound Indexes, `createIndex` & `explain()` | [View Log](./4.Indexes.txt) |
 | **5** | **Summary & Aggregation Practice** | `LibraryDB`, Combined Querying, Filtering & Aggregation Logs | [View Log](./5.Summary.txt) |
 | **6** | **Schema & Data Validation** | `ShopDB`, `$jsonSchema` Validators, Constraints & Enforcement | [View Log](./6.DataValidation.txt) |
+| **7** | **Schema & Data Validation (Part 2)** | `ShopPracticeDB`, Custom Validation Rules & Constraint Testing | [View Log](./7.Data_Validation2.txt) |
+| **8** | **Indexes & Aggregation Pipeline** | `SalesDB` (`customers`, `orders`, `products`), Indexing & Multi-Stage Pipelines | [View Log](./8.Indexes_Aggregation_Pipeline.txt) |
 
 </details>
 
