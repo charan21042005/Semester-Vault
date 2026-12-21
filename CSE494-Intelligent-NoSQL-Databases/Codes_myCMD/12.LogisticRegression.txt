@@ -1,0 +1,156 @@
+
+from pymongo import MongoClient
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+# 1. Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+
+db = client["StudentDB"]
+collection = db["logistic_students"]
+
+# 2. Insert data into MongoDB
+collection.delete_many({})
+
+data = [
+    {"Hours": 1, "Result": 0},
+    {"Hours": 2, "Result": 0},
+    {"Hours": 3, "Result": 0},
+    {"Hours": 4, "Result": 0},
+    {"Hours": 5, "Result": 0},
+    {"Hours": 6, "Result": 1},
+    {"Hours": 7, "Result": 1},
+    {"Hours": 8, "Result": 1},
+    {"Hours": 9, "Result": 1},
+    {"Hours": 10, "Result": 1},
+    {"Hours": 11, "Result": 1},
+    {"Hours": 12, "Result": 1}
+]
+
+collection.insert_many(data)
+
+# 3. Read MongoDB data into DataFrame
+df = pd.DataFrame(list(collection.find({}, {"_id": 0})))
+
+print(df)
+
+# 4. Separate input and output
+X = df[["Hours"]]
+y = df["Result"]
+
+# 5. Split training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+
+# 6. Create Logistic Regression model
+lr = LogisticRegression()
+
+# 7. Train model
+model = lr.fit(X_train, y_train)
+
+# 8. Generate predictions
+predictions = model.predict(X_test)
+
+print("Predictions:", predictions)
+
+# 9. Evaluate model accuracy
+accuracy = accuracy_score(y_test, predictions)
+
+print("Logistic Regression Accuracy:", accuracy)
+print("Accuracy Percentage:", accuracy * 100)
+
+# 10. Predict for new data
+new_data = pd.DataFrame({"Hours": [7]})
+
+result = model.predict(new_data)
+
+if result[0] == 1:
+    print("Student will PASS")
+else:
+    print("Student will FAIL")
+
+# 11. Close connection
+client.close()
+
+
+
+
+
+
+
+------------------------------------------------------------------------
+
+
+
+
+
+
+
+from pymongo import MongoClient
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+# 1. Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+
+db = client["StudentDB"]
+collection = db["logistic_students"]
+
+# 2. Read CSV and insert data into MongoDB
+collection.delete_many({})
+
+csv_df = pd.read_csv("logistic_students.csv")
+data = csv_df.to_dict(orient="records")
+
+collection.insert_many(data)
+
+# 3. Read MongoDB data into DataFrame
+df = pd.DataFrame(list(collection.find({}, {"_id": 0})))
+
+print(df)
+
+# 4. Separate input and output
+X = df[["Hours"]]
+y = df["Result"]
+
+# 5. Split training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42, stratify=y
+)
+
+# 6. Create Logistic Regression model
+lr = LogisticRegression()
+
+# 7. Train model
+model = lr.fit(X_train, y_train)
+
+# 8. Generate predictions
+predictions = model.predict(X_test)
+
+print("Predictions:", predictions)
+
+# 9. Evaluate model accuracy
+accuracy = accuracy_score(y_test, predictions)
+
+print("Logistic Regression Accuracy:", accuracy)
+print("Accuracy Percentage:", accuracy * 100)
+
+# 10. Predict for new data
+new_data = pd.DataFrame({"Hours": [7]})
+
+result = model.predict(new_data)
+
+if result[0] == 1:
+    print("Student will PASS")
+else:
+    print("Student will FAIL")
+
+# 11. Close connection
+client.close()
