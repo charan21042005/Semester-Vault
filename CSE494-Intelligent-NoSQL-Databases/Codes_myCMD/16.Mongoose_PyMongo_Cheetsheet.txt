@@ -1,0 +1,611 @@
+============================================================
+UNIT V - COMPLETE PRACTICAL CODE REFERENCE
+MongoDB Integration, CRUD, Linear Regression and Logistic Regression
+============================================================
+
+IMPORTANT:
+1. Node.js code -> Save as mongoose_crud.js
+2. Python code -> Save as respective .py files
+3. MongoDB Shell code -> Run in mongosh
+4. Each practical is independent.
+5. MongoDB connection is assumed to be available.
+6. Replace connection strings if your MongoDB setup differs.
+
+============================================================
+PRACTICAL 1: NODE.JS + MONGOOSE CRUD
+File: mongoose_crud.js
+============================================================
+
+const mongoose = require("mongoose");
+
+async function main() {
+    try {
+        await mongoose.connect("mongodb://127.0.0.1:27017/CollegeDB");
+
+        console.log("MongoDB Connected");
+
+        // Create Schema
+        const studentSchema = new mongoose.Schema({
+            name: String,
+            age: Number,
+            department: String,
+            marks: Number
+        });
+
+        // Create Model
+        const Student = mongoose.model("Student", studentSchema);
+
+        // CREATE
+        await Student.deleteMany({});
+
+        const student1 = await Student.create({
+            name: "Rahul",
+            age: 21,
+            department: "CSE",
+            marks: 85
+        });
+
+        const student2 = await Student.create({
+            name: "Priya",
+            age: 20,
+            department: "IT",
+            marks: 90
+        });
+
+        console.log("Inserted Students:");
+        console.log(student1);
+        console.log(student2);
+
+        // READ
+        const students = await Student.find();
+        console.log("All Students:");
+        console.log(students);
+
+        const oneStudent = await Student.findOne({ name: "Rahul" });
+        console.log("Single Student:");
+        console.log(oneStudent);
+
+        // UPDATE
+        await Student.updateOne(
+            { name: "Rahul" },
+            { $set: { marks: 95 } }
+        );
+
+        console.log("Student Updated");
+
+        const updatedStudent = await Student.findOne({ name: "Rahul" });
+        console.log(updatedStudent);
+
+        // DELETE
+        await Student.deleteOne({ name: "Priya" });
+        console.log("Student Deleted");
+
+        const remainingStudents = await Student.find();
+        console.log("Remaining Students:");
+        console.log(remainingStudents);
+
+    } catch (error) {
+        console.log("Error:", error);
+    } finally {
+        await mongoose.connection.close();
+    }
+}
+
+main();
+
+
+============================================================
+PRACTICAL 2: PYTHON + PYMONGO CRUD
+File: pymongo_crud.py
+============================================================
+
+from pymongo import MongoClient
+
+# 1. Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+
+# 2. Select database and collection
+db = client["CollegeDB"]
+collection = db["students_python"]
+
+# Clear old demonstration data
+collection.delete_many({})
+
+# 3. CREATE - Insert one document
+student = {
+    "name": "Rahul",
+    "age": 21,
+    "department": "CSE",
+    "marks": 85
+}
+
+result = collection.insert_one(student)
+print("Inserted ID:", result.inserted_id)
+
+# Insert multiple documents
+students = [
+    {"name": "Priya", "age": 20, "department": "IT", "marks": 90},
+    {"name": "Aman", "age": 22, "department": "CSE", "marks": 78},
+    {"name": "Neha", "age": 21, "department": "ECE", "marks": 88}
+]
+
+result = collection.insert_many(students)
+print("Inserted IDs:", result.inserted_ids)
+
+# 4. READ - Display all students
+print("\nAll Students:")
+for student in collection.find():
+    print(student)
+
+# Find one student
+print("\nSingle Student:")
+student = collection.find_one({"name": "Rahul"})
+print(student)
+
+# Find students having marks greater than 80
+print("\nStudents with marks above 80:")
+for student in collection.find({"marks": {"$gt": 80}}):
+    print(student)
+
+# 5. UPDATE - Update one student
+result = collection.update_one(
+    {"name": "Rahul"},
+    {"$set": {"marks": 95}}
+)
+
+print("\nMatched:", result.matched_count)
+print("Modified:", result.modified_count)
+
+# Update multiple students
+collection.update_many(
+    {"department": "CSE"},
+    {"$inc": {"marks": 2}}
+)
+
+# 6. DELETE - Delete one student
+result = collection.delete_one({"name": "Priya"})
+print("\nDeleted:", result.deleted_count)
+
+# Delete multiple students
+result = collection.delete_many({"marks": {"$lt": 40}})
+print("Multiple documents deleted:", result.deleted_count)
+
+# 7. Count documents
+print("\nTotal Students:", collection.count_documents({}))
+
+# 8. Close connection
+client.close()
+print("\nMongoDB Connection Closed")
+
+
+============================================================
+PRACTICAL 3: LINEAR REGRESSION WITH MONGODB
+File: linear_regression.py
+============================================================
+
+from pymongo import MongoClient
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 1. Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+
+db = client["StudentDB"]
+collection = db["linear_students"]
+
+# 2. Insert data into MongoDB
+collection.delete_many({})
+
+data = [
+    {"Hours": 1, "Marks": 3},
+    {"Hours": 2, "Marks": 5},
+    {"Hours": 3, "Marks": 6},
+    {"Hours": 4, "Marks": 8},
+    {"Hours": 5, "Marks": 9},
+    {"Hours": 6, "Marks": 11},
+    {"Hours": 7, "Marks": 12},
+    {"Hours": 8, "Marks": 14},
+    {"Hours": 9, "Marks": 15},
+    {"Hours": 10, "Marks": 17}
+]
+
+collection.insert_many(data)
+
+# 3. Read MongoDB data into DataFrame
+df = pd.DataFrame(list(collection.find({}, {"_id": 0})))
+
+print("Dataset:")
+print(df)
+
+# 4. Separate input and output
+X = df[["Hours"]]
+y = df["Marks"]
+
+# 5. Split training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# 6. Create Linear Regression model
+lr = LinearRegression()
+
+# 7. Train model
+model = lr.fit(X_train, y_train)
+
+# 8. Display model parameters
+print("\nCoefficients:", model.coef_)
+print("Intercept:", model.intercept_)
+
+# 9. Generate predictions
+predictions = model.predict(X_test)
+
+print("\nActual Values:")
+print(y_test.values)
+
+print("Predictions:")
+print(predictions)
+
+# 10. Evaluate using RMSE
+rmse = mean_squared_error(y_test, predictions) ** 0.5
+print("\nRMSE:", rmse)
+
+# 11. Evaluate using R2
+r2 = r2_score(y_test, predictions)
+print("R2:", r2)
+
+# 12. Predict for new data
+new_data = pd.DataFrame({"Hours": [11]})
+
+print("\nNew Prediction:")
+print(model.predict(new_data))
+
+# 13. Close connection
+client.close()
+
+
+============================================================
+PRACTICAL 4: LOGISTIC REGRESSION WITH MONGODB
+File: logistic_regression.py
+============================================================
+
+from pymongo import MongoClient
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+from sklearn.metrics import (
+    accuracy_score,
+    confusion_matrix,
+    classification_report
+)
+
+# 1. Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+
+db = client["StudentDB"]
+collection = db["logistic_students"]
+
+# 2. Insert data into MongoDB
+collection.delete_many({})
+
+data = [
+    {"Hours": 1, "Attendance": 40, "Result": 0},
+    {"Hours": 2, "Attendance": 45, "Result": 0},
+    {"Hours": 2, "Attendance": 50, "Result": 0},
+    {"Hours": 3, "Attendance": 55, "Result": 0},
+    {"Hours": 4, "Attendance": 60, "Result": 0},
+    {"Hours": 4, "Attendance": 65, "Result": 1},
+    {"Hours": 5, "Attendance": 70, "Result": 1},
+    {"Hours": 6, "Attendance": 72, "Result": 1},
+    {"Hours": 6, "Attendance": 75, "Result": 1},
+    {"Hours": 7, "Attendance": 80, "Result": 1},
+    {"Hours": 8, "Attendance": 85, "Result": 1},
+    {"Hours": 9, "Attendance": 90, "Result": 1},
+    {"Hours": 3, "Attendance": 48, "Result": 0},
+    {"Hours": 8, "Attendance": 78, "Result": 1},
+    {"Hours": 5, "Attendance": 55, "Result": 0},
+    {"Hours": 7, "Attendance": 68, "Result": 1}
+]
+
+collection.insert_many(data)
+
+# 3. Read data into DataFrame
+df = pd.DataFrame(list(collection.find({}, {"_id": 0})))
+
+print("Dataset:")
+print(df)
+
+# 4. Separate input and output
+X = df[["Hours", "Attendance"]]
+y = df["Result"]
+
+# 5. Split training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.25,
+    random_state=42,
+    stratify=y
+)
+
+# 6. Create Logistic Regression model
+lr = LogisticRegression()
+
+# 7. Train model
+model = lr.fit(X_train, y_train)
+
+# 8. Predict test data
+predictions = model.predict(X_test)
+
+print("\nActual Results:")
+print(y_test.values)
+
+print("\nPredicted Results:")
+print(predictions)
+
+# 9. Evaluate accuracy
+accuracy = accuracy_score(y_test, predictions)
+print("\nAccuracy:", accuracy)
+
+# 10. Confusion Matrix
+cm = confusion_matrix(y_test, predictions)
+print("\nConfusion Matrix:")
+print(cm)
+
+# 11. Classification Report
+print("\nClassification Report:")
+print(classification_report(y_test, predictions, zero_division=0))
+
+# 12. Predict for a new student
+new_student = pd.DataFrame({
+    "Hours": [6],
+    "Attendance": [80]
+})
+
+result = model.predict(new_student)
+probability = model.predict_proba(new_student)
+
+print("\nNew Student Prediction:")
+
+if result[0] == 1:
+    print("Student will PASS")
+else:
+    print("Student will FAIL")
+
+print("Probabilities:", probability)
+
+# 13. Close connection
+client.close()
+
+
+============================================================
+PRACTICAL 5: QUERY PERFORMANCE PREDICTION
+File: query_performance_prediction.py
+============================================================
+
+from pymongo import MongoClient
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# 1. Connect to MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+
+db = client["StudentDB"]
+collection = db["query_performance"]
+
+# 2. Insert sample historical query data
+collection.delete_many({})
+
+data = [
+    {"DocsExamined": 100, "KeysExamined": 10, "ExecutionTime": 5},
+    {"DocsExamined": 200, "KeysExamined": 20, "ExecutionTime": 8},
+    {"DocsExamined": 300, "KeysExamined": 25, "ExecutionTime": 10},
+    {"DocsExamined": 400, "KeysExamined": 40, "ExecutionTime": 13},
+    {"DocsExamined": 500, "KeysExamined": 50, "ExecutionTime": 16},
+    {"DocsExamined": 600, "KeysExamined": 55, "ExecutionTime": 18},
+    {"DocsExamined": 700, "KeysExamined": 70, "ExecutionTime": 21},
+    {"DocsExamined": 800, "KeysExamined": 80, "ExecutionTime": 24},
+    {"DocsExamined": 900, "KeysExamined": 85, "ExecutionTime": 26},
+    {"DocsExamined": 1000, "KeysExamined": 100, "ExecutionTime": 30},
+    {"DocsExamined": 1100, "KeysExamined": 110, "ExecutionTime": 32},
+    {"DocsExamined": 1200, "KeysExamined": 125, "ExecutionTime": 35}
+]
+
+collection.insert_many(data)
+
+# 3. Read data into DataFrame
+df = pd.DataFrame(list(collection.find({}, {"_id": 0})))
+
+print("Query Performance Dataset:")
+print(df)
+
+# 4. Separate input and output
+X = df[["DocsExamined", "KeysExamined"]]
+y = df["ExecutionTime"]
+
+# 5. Split training and testing data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42
+)
+
+# 6. Create model
+lr = LinearRegression()
+
+# 7. Train model
+model = lr.fit(X_train, y_train)
+
+# 8. Predict test data
+predictions = model.predict(X_test)
+
+print("\nActual Execution Time:")
+print(y_test.values)
+
+print("\nPredicted Execution Time:")
+print(predictions)
+
+# 9. Evaluate model
+rmse = mean_squared_error(y_test, predictions) ** 0.5
+r2 = r2_score(y_test, predictions)
+
+print("\nRMSE:", rmse)
+print("R2 Score:", r2)
+
+# 10. Predict performance for a new query
+new_query = pd.DataFrame({
+    "DocsExamined": [1500],
+    "KeysExamined": [150]
+})
+
+predicted_time = model.predict(new_query)
+
+print("\nPredicted Query Execution Time:")
+print(predicted_time[0], "milliseconds")
+
+# 11. Close connection
+client.close()
+
+
+============================================================
+PRACTICAL 6: AI-DRIVEN QUERY OPTIMIZATION
+Run in MongoDB Shell (mongosh)
+============================================================
+
+// 1. Select database
+use QueryOptimizationDB
+
+// 2. Create collection and clear old demo data
+db.students.drop()
+
+// 3. Insert sample records
+for (let i = 1; i <= 1000; i++) {
+    db.students.insertOne({
+        name: "Student" + i,
+        department: i % 2 === 0 ? "CSE" : "IT",
+        marks: i % 100,
+        age: 18 + (i % 5)
+    })
+}
+
+// 4. Count documents
+db.students.countDocuments({})
+
+// 5. Check query performance before index
+db.students.find({
+    department: "CSE"
+}).explain("executionStats")
+
+// 6. Create single-field index
+db.students.createIndex({
+    department: 1
+})
+
+// 7. Display indexes
+db.students.getIndexes()
+
+// 8. Check query performance after index
+db.students.find({
+    department: "CSE"
+}).explain("executionStats")
+
+// 9. Create compound index
+db.students.createIndex({
+    department: 1,
+    marks: -1
+})
+
+// 10. Query using both fields
+db.students.find({
+    department: "CSE",
+    marks: { $gt: 50 }
+}).sort({
+    marks: -1
+}).explain("executionStats")
+
+// 11. Drop single-field index
+db.students.dropIndex("department_1")
+
+// 12. Drop compound index
+db.students.dropIndex("department_1_marks_-1")
+
+// 13. Display remaining indexes
+db.students.getIndexes()
+
+
+============================================================
+IMPORTANT EXAM REVISION
+============================================================
+
+PYMONGO CRUD:
+insert_one()    -> Insert one document
+insert_many()   -> Insert multiple documents
+find()          -> Read multiple documents
+find_one()      -> Read one document
+update_one()    -> Update one document
+update_many()   -> Update multiple documents
+delete_one()    -> Delete one document
+delete_many()   -> Delete multiple documents
+
+MONGOOSE:
+Schema          -> Defines document structure
+Model           -> Provides collection operations
+create()        -> Insert document
+find()          -> Retrieve documents
+findOne()       -> Retrieve one document
+updateOne()     -> Update document
+deleteOne()     -> Delete document
+
+LINEAR REGRESSION:
+Used for predicting continuous numerical values.
+Example: Predict marks using study hours.
+Equation: y = mx + c
+
+LOGISTIC REGRESSION:
+Used for classification.
+Example: Predict pass or fail.
+Output: Class 0 or 1.
+Uses sigmoid function.
+
+TRAIN-TEST SPLIT:
+Training data -> Used to train the model.
+Testing data  -> Used to evaluate the model.
+
+RMSE:
+Measures prediction error.
+Lower RMSE generally means better predictions.
+
+R2 SCORE:
+Measures how well the model explains target variation.
+Closer to 1 generally indicates a better fit.
+
+ACCURACY:
+Percentage of correctly classified predictions.
+
+CONFUSION MATRIX:
+Shows true positive, true negative,
+false positive and false negative predictions.
+
+MONGODB QUERY OPTIMIZATION:
+COLLSCAN -> Collection scan.
+IXSCAN   -> Index scan.
+createIndex() -> Creates an index.
+getIndexes()  -> Displays indexes.
+dropIndex()   -> Removes an index.
+explain("executionStats") -> Displays query execution statistics.
+
+AI-DRIVEN OPTIMIZATION:
+Collect query statistics.
+Analyze execution performance.
+Train a prediction model.
+Recommend possible indexes.
+Test and compare performance.
+
+============================================================
+END OF UNIT V PRACTICAL REFERENCE
+============================================================
