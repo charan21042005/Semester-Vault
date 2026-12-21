@@ -1,0 +1,300 @@
+A. Schema
+
+A schema defines the structure and validation rules for documents.
+
+For example, suppose every student must have:
+- Name – String
+- Age – Number
+- Branch – String
+- Email – String
+We can define this using a Mongoose schema.
+
+
+
+
+
+
+const mongoose = require("mongoose");
+
+const studentSchema = new mongoose.Schema({
+    name: String,
+    age: Number,
+    branch: String,
+    email: String
+});
+
+
+
+
+Here:
+
+- mongoose.Schema creates a schema.
+- studentSchema stores the structure.
+- name: String means name should be a string.
+- age: Number means age should be a number.
+
+
+B. Model
+
+A model is created using a schema.
+
+It provides methods to interact with the MongoDB collection.
+
+
+
+
+const Student = mongoose.model("Student", studentSchema);
+
+
+
+Here:
+
+- Student is the model name.
+- studentSchema defines the document structure.
+- Mongoose normally maps the model name to a plural, lowercase collection name: students.
+
+
+Remember this difference:
+- Schema = Defines the structure.
+- Model = Used to perform database operations.
+
+
+DB CONNECTION
+
+Database connection
+In server.js:
+
+
+
+const mongoose = require("mongoose");
+
+async function connectDB() {
+    try {
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("MongoDB connected successfully");
+    } catch (error) {
+        console.log("Database connection failed:", error);
+        process.exit(1);
+    }
+}
+
+connectDB();
+
+
+Explanation:
+- require("mongoose") imports Mongoose.
+- mongoose.connect() establishes the database connection.
+- await waits for the connection to complete.
+- try handles successful execution.
+- catch handles connection errors.
+
+Our database connection string will be stored in .env:
+
+MONGO_URI=mongodb://127.0.0.1:27017/StudentDB
+
+
+For Atlas, use your Atlas connection URI instead. Keep real credentials private; never upload them to GitHub.
+
+
+Step 3 – Create Student Schema and Model
+
+Open models/Student.js.
+
+
+const mongoose = require("mongoose");
+
+const studentSchema = new mongoose.Schema({
+
+    name: {
+        type: String,
+        required: true
+    },
+
+    age: {
+        type: Number,
+        required: true,
+        min: 16
+    },
+
+    branch: {
+        type: String,
+        required: true
+    },
+
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    }
+
+});
+
+const Student = mongoose.model("Student", studentSchema);
+
+module.exports = Student;
+
+
+
+
+
+
+CRUD operations using Mongoose
+CRUD stands for:
+- C – Create
+- R – Read
+- U – Update
+- D – Delete
+These operations are extremely important for both practical exams and interviews.
+
+A. CREATE – Insert student records
+Add this code to server.js after importing the Student model and connecting to MongoDB.
+
+
+const Student = require("./models/Student");
+
+async function createStudent() {
+
+    try {
+
+        const student = new Student({
+            name: "Rahul",
+            age: 21,
+            branch: "CSE",
+            email: "rahul@gmail.com"
+        });
+
+        const result = await student.save();
+
+        console.log("Student inserted:", result);
+
+    } catch (error) {
+        console.log(error);
+    }
+
+}
+
+
+Call the function:
+
+createStudent();
+
+
+Explanation:
+1. new Student() creates a new student document.
+2. We provide the student's details.
+3. student.save() saves the document into MongoDB.
+4. MongoDB generates _id automatically if we don't provide one.
+
+
+You can also insert directly:
+
+await Student.create({
+    name: "Priya",
+    age: 22,
+    branch: "IT",
+    email: "priya@gmail.com"
+});
+
+
+
+
+
+
+
+
+B. READ – Retrieve student records
+
+
+1. Display all students
+
+
+async function getStudents() {
+
+    const students = await Student.find();
+
+    console.log(students);
+
+}
+
+
+
+2. Find one student
+
+
+async function getOneStudent() {
+
+    const student = await Student.findOne({
+        name: "Rahul"
+    });
+
+    console.log(student);
+
+}
+
+
+3. Find student by ID
+
+
+async function getStudentById(id) {
+
+    const student = await Student.findById(id);
+
+    console.log(student);
+
+}
+
+
+4. Find students from CSE branch
+
+
+async function getCSEStudents() {
+
+    const students = await Student.find({
+        branch: "CSE"
+    });
+
+    console.log(students);
+
+}
+
+
+Notice that these are very similar to the MongoDB Shell queries we learned in Unit II.
+
+
+
+C. UPDATE – Modify student records
+
+
+
+Suppose Rahul changes his branch from CSE to AIML.
+
+
+async function updateStudent() {
+
+    const result = await Student.findOneAndUpdate(
+        { name: "Rahul" },
+
+        { branch: "AIML" },
+
+        { new: true, runValidators: true }
+    );
+
+    console.log(result);
+
+}
+
+
+Explanation:
+- First argument: Finds the student.
+- Second argument: Specifies the changes.
+- new: true: Returns the updated document.
+- runValidators: true: Applies schema validators during the update.
+
+
+Another method:
+
+await Student.updateOne(
+    { name: "Rahul" },
+    { $set: { age: 22 } }
+);
