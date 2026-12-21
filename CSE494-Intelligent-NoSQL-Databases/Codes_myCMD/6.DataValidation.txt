@@ -1,0 +1,268 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b28de1ec5f5d5613edb9482
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-21T12:54:28.451+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+IndexDB  100.00 KiB
+admin     40.00 KiB
+config    72.00 KiB
+local    116.00 KiB
+test> use ShopDB
+switched to db ShopDB
+ShopDB> db.createCollection("products", {
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|
+|             required: [
+|                 "name",
+|                 "price",
+|                 "stock",
+|                 "category"
+|             ],
+|
+|             properties: {
+|                 name: {
+|                     bsonType: "string",
+|                     description: "Name must be a string"
+|                 },
+|
+|                 price: {
+|                     bsonType: "number",
+|                     minimum: 1,
+|                     description: "Price must be greater than zero"
+|                 },
+|
+|                 stock: {
+|                     bsonType: "int",
+|                     minimum: 0,
+|                     description: "Stock must be a non-negative integer"
+|                 },
+|
+|                 category: {
+|                     bsonType: "string",
+|                     description: "Category is required"
+|                 }
+|             }
+|         }
+|     }
+| })
+{ ok: 1 }
+ShopDB> db.products.insertOne({
+|     name: "Laptop",
+|     price: 50000,
+|     stock: NumberInt(10),
+|     category: "Electronics"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28de7ac5f5d5613edb9483')
+}
+ShopDB> db.products.insertOne({
+|     name: 12345,
+|     price: -500,
+|     stock: NumberInt(-10),
+|     category: "Electronics"
+| })
+Uncaught:
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: ObjectId('6b28de84c5f5d5613edb9484'),
+  details: {
+    operatorName: '$jsonSchema',
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: 'properties',
+        propertiesNotSatisfied: [
+          {
+            propertyName: 'name',
+            description: 'Name must be a string',
+            details: [
+              {
+                operatorName: 'bsonType',
+                specifiedAs: { bsonType: 'string' },
+                reason: 'type did not match',
+                consideredValue: 12345,
+                consideredType: 'int'
+              }
+            ]
+          },
+          {
+            propertyName: 'price',
+            description: 'Price must be greater than zero',
+            details: [
+              {
+                operatorName: 'minimum',
+                specifiedAs: { minimum: 1 },
+                reason: 'comparison failed',
+                consideredValue: -500
+              }
+            ]
+          },
+          {
+            propertyName: 'stock',
+            description: 'Stock must be a non-negative integer',
+            details: [
+              {
+                operatorName: 'minimum',
+                specifiedAs: { minimum: 0 },
+                reason: 'comparison failed',
+                consideredValue: -10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+ShopDB> db.createCollection("inventory", {
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|
+|             required: [
+|                 "productName",
+|                 "status"
+|             ],
+|
+|             properties: {
+|                 productName: {
+|                     bsonType: "string"
+|                 },
+|
+|                 status: {
+|                     enum: [
+|                         "Available",
+|                         "Out of Stock",
+|                         "Discontinued"
+|                     ]
+|                 }
+|             }
+|         }
+|     }
+| })
+{ ok: 1 }
+ShopDB> db.inventory.insertOne({
+|     productName: "Keyboard",
+|     status: "Available"
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28dfeac5f5d5613edb9485')
+}
+ShopDB> db.inventory.insertOne({
+|     productName: "Mouse",
+|     status: "Coming Soon"
+| })
+Uncaught:
+MongoServerError: Document failed validation
+Additional information: {
+  failingDocumentId: ObjectId('6b28dff2c5f5d5613edb9486'),
+  details: {
+    operatorName: '$jsonSchema',
+    schemaRulesNotSatisfied: [
+      {
+        operatorName: 'properties',
+        propertiesNotSatisfied: [
+          {
+            propertyName: 'status',
+            details: [
+              {
+                operatorName: 'enum',
+                specifiedAs: {
+                  enum: [ 'Available', 'Out of Stock', 'Discontinued' ]
+                },
+                reason: 'value was not found in enum',
+                consideredValue: 'Coming Soon'
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
+ShopDB> db.createCollection("customers", {
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|             required: ["name"],
+|             properties: {
+|                 name: {
+|                     bsonType: "string"
+|                 }
+|             }
+|         }
+|     },
+|
+|     validationLevel: "strict"
+| })
+{ ok: 1 }
+ShopDB> db.createCollection("testProducts", {
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|             required: ["name"]
+|         }
+|     },
+|
+|     validationAction: "warn"
+| })
+{ ok: 1 }
+ShopDB> db.runCommand({
+|     collMod: "products",
+|
+|     validator: {
+|         $jsonSchema: {
+|             bsonType: "object",
+|
+|             required: [
+|                 "name",
+|                 "price"
+|             ],
+|
+|             properties: {
+|                 name: {
+|                     bsonType: "string"
+|                 },
+|
+|                 price: {
+|                     bsonType: "number",
+|                     minimum: 1
+|                 }
+|             }
+|         }
+|     },
+|
+|     validationLevel: "strict",
+|     validationAction: "error"
+| })
+{ ok: 1 }
+ShopDB> db.products.insertOne(
+|     {
+|         name: 12345,
+|         price: -500
+|     },
+|     {
+|         bypassDocumentValidation: true
+|     }
+| )
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b28e063c5f5d5613edb9487')
+}
+ShopDB>
