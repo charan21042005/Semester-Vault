@@ -1,0 +1,182 @@
+Microsoft Windows [Version 10.0.26300.10253]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Tokachichu SriCharan>mongosh
+Current Mongosh Log ID: 6b27ffb1088f7982d445cd38
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.9.2
+Using MongoDB:          8.3.7
+Using Mongosh:          2.9.2
+mongosh 2.14.4 is available for download: https://www.mongodb.com/try/download/shell
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-12-19T17:34:56.487+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use CollegeDB
+switched to db CollegeDB
+CollegeDB> use CollegeDB
+|
+| db.students.insertOne({
+|     name: "Rahul",
+|     age: 21,
+|     branch: "CSE",
+|     marks: 85
+| })
+already on db CollegeDB
+CollegeDB> db.students.insertMany([
+|     {
+|         name: "Priya",
+|         age: 20,
+|         branch: "IT",
+|         marks: 90
+|     },
+|     {
+|         name: "Aman",
+|         age: 22,
+|         branch: "CSE",
+|         marks: 78
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b27ffd3088f7982d445cd39'),
+    '1': ObjectId('6b27ffd3088f7982d445cd3a')
+  }
+}
+CollegeDB> db.students.find()
+[
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd39'),
+    name: 'Priya',
+    age: 20,
+    branch: 'IT',
+    marks: 90
+  },
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd3a'),
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE',
+    marks: 78
+  }
+]
+CollegeDB> db.students.find().pretty()
+[
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd39'),
+    name: 'Priya',
+    age: 20,
+    branch: 'IT',
+    marks: 90
+  },
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd3a'),
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE',
+    marks: 78
+  }
+]
+CollegeDB> use CollegeDB
+|
+| db.students.insertOne({
+|     name: "Rahul",
+|     age: NumberInt(21),
+|     salary: NumberDecimal("25000.50"),
+|     percentage: 87.5,
+|     isPassed: true,
+|     skills: ["Python", "Java", "MongoDB"],
+|
+|     address: {
+|         city: "Amritsar",
+|         state: "Punjab"
+|     },
+|
+|     admissionDate: new Date()
+| })
+already on db CollegeDB
+CollegeDB> db.students.insertOne({
+|     name: "Rahul",
+|     age: NumberInt(21),
+|     salary: NumberDecimal("25000.50"),
+|     percentage: 87.5,
+|     isPassed: true,
+|     skills: ["Python", "Java", "MongoDB"],
+|
+|     address: {
+|         city: "Amritsar",
+|         state: "Punjab"
+|     },
+|
+|     admissionDate: new Date()
+| })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b280134088f7982d445cd3b')
+}
+CollegeDB> db.students.find()
+[
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd39'),
+    name: 'Priya',
+    age: 20,
+    branch: 'IT',
+    marks: 90
+  },
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd3a'),
+    name: 'Aman',
+    age: 22,
+    branch: 'CSE',
+    marks: 78
+  },
+  {
+    _id: ObjectId('6b280134088f7982d445cd3b'),
+    name: 'Rahul',
+    age: 21,
+    salary: Decimal128('25000.50'),
+    percentage: 87.5,
+    isPassed: true,
+    skills: [ 'Python', 'Java', 'MongoDB' ],
+    address: { city: 'Amritsar', state: 'Punjab' },
+    admissionDate: ISODate('2026-12-20T16:24:20.017Z')
+  }
+]
+CollegeDB> db.students.aggregate([
+|     {
+|         $project: {
+|             name: 1,
+|             ageType: { $type: "$age" },
+|             salaryType: { $type: "$salary" },
+|             dateType: { $type: "$admissionDate" }
+|         }
+|     }
+| ])
+[
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd39'),
+    name: 'Priya',
+    ageType: 'int',
+    salaryType: 'missing',
+    dateType: 'missing'
+  },
+  {
+    _id: ObjectId('6b27ffd3088f7982d445cd3a'),
+    name: 'Aman',
+    ageType: 'int',
+    salaryType: 'missing',
+    dateType: 'missing'
+  },
+  {
+    _id: ObjectId('6b280134088f7982d445cd3b'),
+    name: 'Rahul',
+    ageType: 'int',
+    salaryType: 'decimal',
+    dateType: 'date'
+  }
+]
+CollegeDB>
