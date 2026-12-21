@@ -30,7 +30,7 @@ We are leaving ACID-constrained RDBMS in the rearview mirror and plunging into *
 > * **10 Core Practicals + Bonus Labs:** Environment setup, SQL vs NoSQL, CRUD, BSON, schema design & validation, indexing with `explain()`, aggregation pipelines, Node.js/Mongoose, PyMongo, AI analytics, and mini-project.
 > * **3-Layer Framework:** **Do It** (exact commands & outputs) → **Understand** (architectural concepts & diagrams) → **Defend It** (viva defense & interview scenarios).
 > * **Master Question Bank:** 60+ viva questions with high-scoring answers across Units I–VI plus an industry interview round.
-> * **Raw Classroom Code & CMD Logs:** Browse 12 hands-on `mongosh` queries, validation, indexing, aggregation pipelines, Mongoose, PyMongo, and AI ML execution scripts in **[Codes_myCMD](./Codes_myCMD/README.md)**.
+> * **Raw Classroom Code & CMD Logs:** Browse 16 hands-on `mongosh` queries, validation, indexing, aggregation pipelines, Mongoose, PyMongo, AI ML scripts, and exam cheat sheets in **[Codes_myCMD](./Codes_myCMD/README.md)**.
 
 <br>
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:b224ef,100:7579ff&height=2" width="100%"/>
@@ -208,7 +208,7 @@ Here is the tech stack we use to build intelligent data pipelines:
 | Type | File Name | Action |
 | :---: | :--- | :---: |
 | 🌟 **MD** | **Complete Practical Manual + Viva & Interview Guide (Recommended)** | [Read Manual](./CSE494_Complete_Practical_Manual_Viva_Interview.md) |
-| 💻 **CMD** | **Classroom mongosh, Aggregation, Mongoose, PyMongo & AI ML Logs (12 Files)** | [Browse Codes_myCMD](./Codes_myCMD/README.md) |
+| 💻 **CMD** | **Classroom mongosh, Aggregation, Mongoose, AI ML & Cheat Sheets (16 Files)** | [Browse Codes_myCMD](./Codes_myCMD/README.md) |
 | 📘 DOCX | **CSE494 Complete Course Companion** | [View File](./7.CSE494_Complete_Course_Companion.docx) |
 
 <br>
