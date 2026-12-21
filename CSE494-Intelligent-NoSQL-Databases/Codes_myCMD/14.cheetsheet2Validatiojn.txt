@@ -1,0 +1,288 @@
+========================================
+UNIT III - SCHEMA DESIGN AND DATA MODELING
+MONGODB COMMAND CHEAT SHEET
+========================================
+
+1. SCHEMA-LESS NATURE
+---------------------
+use CollegeSchemaDB
+
+db.students.insertOne({
+    name: "Aman",
+    age: 21
+})
+
+db.students.insertOne({
+    name: "Riya",
+    age: 20,
+    marks: 90,
+    city: "Delhi"
+})
+
+
+2. EMBEDDING
+------------
+db.students.insertOne({
+    name: "Aman",
+    address: {
+        city: "Delhi",
+        state: "Delhi",
+        pin: 110001
+    }
+})
+
+db.students.find({
+    "address.city": "Delhi"
+})
+
+db.students.updateOne(
+    {name: "Aman"},
+    {$set: {"address.city": "Mumbai"}}
+)
+
+
+3. REFERENCING
+--------------
+db.students.insertOne({
+    _id: 101,
+    name: "Aman"
+})
+
+db.addresses.insertOne({
+    _id: 501,
+    studentId: 101,
+    city: "Delhi"
+})
+
+db.students.find({_id: 101})
+db.addresses.find({studentId: 101})
+
+
+4. ONE-TO-ONE
+-------------
+db.students.insertOne({
+    _id: 101,
+    name: "Aman",
+    passport: {
+        passportNo: "P12345"
+    }
+})
+
+
+// Referencing version
+db.students.insertOne({
+    _id: 102,
+    name: "Riya",
+    passportId: 502
+})
+
+db.passports.insertOne({
+    _id: 502,
+    passportNo: "P67890"
+})
+
+
+5. ONE-TO-MANY
+--------------
+db.customers.insertOne({
+    _id: 101,
+    name: "Aman",
+    orders: [
+        {orderId: 1, product: "Laptop"},
+        {orderId: 2, product: "Mouse"}
+    ]
+})
+
+
+// Referencing version
+db.orders.insertMany([
+    {orderId: 1, customerId: 101, product: "Laptop"},
+    {orderId: 2, customerId: 101, product: "Mouse"}
+])
+
+db.orders.find({customerId: 101})
+
+
+6. MANY-TO-MANY
+---------------
+db.students.insertMany([
+    {_id: 101, name: "Aman"},
+    {_id: 102, name: "Riya"}
+])
+
+db.courses.insertMany([
+    {_id: 201, courseName: "MongoDB"},
+    {_id: 202, courseName: "Python"}
+])
+
+db.enrollments.insertMany([
+    {studentId: 101, courseId: 201},
+    {studentId: 101, courseId: 202},
+    {studentId: 102, courseId: 201}
+])
+
+
+7. LOOKUP - JOIN RELATED COLLECTIONS
+------------------------------------
+db.enrollments.aggregate([
+    {
+        $lookup: {
+            from: "students",
+            localField: "studentId",
+            foreignField: "_id",
+            as: "studentDetails"
+        }
+    }
+])
+
+
+// Two lookups
+db.enrollments.aggregate([
+    {
+        $lookup: {
+            from: "students",
+            localField: "studentId",
+            foreignField: "_id",
+            as: "studentDetails"
+        }
+    },
+    {
+        $lookup: {
+            from: "courses",
+            localField: "courseId",
+            foreignField: "_id",
+            as: "courseDetails"
+        }
+    }
+])
+
+
+8. JSON SCHEMA VALIDATION
+-------------------------
+db.createCollection("validatedStudents", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            required: ["name", "age", "marks"],
+            properties: {
+                name: {
+                    bsonType: "string"
+                },
+                age: {
+                    bsonType: "int",
+                    minimum: 18,
+                    maximum: 60
+                },
+                marks: {
+                    bsonType: ["int", "double"],
+                    minimum: 0,
+                    maximum: 100
+                }
+            }
+        }
+    }
+})
+
+
+9. INSERT VALID DOCUMENT
+------------------------
+db.validatedStudents.insertOne({
+    name: "Aman",
+    age: NumberInt(21),
+    marks: 85
+})
+
+
+10. ENUM VALIDATION
+-------------------
+db.createCollection("departmentStudents", {
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            required: ["department"],
+            properties: {
+                department: {
+                    bsonType: "string",
+                    enum: ["CSE", "ECE", "IT"]
+                }
+            }
+        }
+    }
+})
+
+
+11. MODIFY EXISTING VALIDATION
+------------------------------
+db.runCommand({
+    collMod: "students",
+    validator: {
+        $jsonSchema: {
+            bsonType: "object",
+            required: ["name", "age"],
+            properties: {
+                name: {bsonType: "string"},
+                age: {
+                    bsonType: "int",
+                    minimum: 18
+                }
+            }
+        }
+    }
+})
+
+
+12. VALIDATION LEVEL
+--------------------
+db.runCommand({
+    collMod: "students",
+    validationLevel: "strict"
+})
+
+db.runCommand({
+    collMod: "students",
+    validationLevel: "moderate"
+})
+
+db.runCommand({
+    collMod: "students",
+    validationLevel: "off"
+})
+
+
+13. VALIDATION ACTION
+---------------------
+db.runCommand({
+    collMod: "students",
+    validationAction: "error"
+})
+
+db.runCommand({
+    collMod: "students",
+    validationAction: "warn"
+})
+
+
+14. INDEXING REFERENCE FIELDS
+-----------------------------
+db.enrollments.createIndex({studentId: 1})
+db.enrollments.createIndex({courseId: 1})
+
+db.enrollments.getIndexes()
+
+
+15. CHECK COLLECTION VALIDATOR
+------------------------------
+db.getCollectionInfos({
+    name: "students"
+})
+
+
+16. DATA RETRIEVAL
+------------------
+db.students.find()
+db.courses.find()
+db.enrollments.find()
+
+========================================
+END OF UNIT III CHEAT SHEET
+========================================
